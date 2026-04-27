@@ -71,37 +71,39 @@ const createAppointment = async (payload: any): Promise<Appointments | null | an
                 }
             })
         }
-        const pathName = path.join(__dirname, '../../../../template/appointment.html')
-        const appointmentObj = {
-            created: moment(appointment.createdAt).format('LL'),
-            trackingId: appointment.trackingId,
-            patientType: appointment.patientType,
-            status: appointment.status,
-            paymentStatus: appointment.paymentStatus,
-            prescriptionStatus: appointment.prescriptionStatus,
-            scheduleDate:moment(appointment.scheduleDate).format('LL'),
-            scheduleTime:appointment.scheduleTime,
-            doctorImg: appointment?.doctor?.img,
-            doctorFirstName: appointment?.doctor?.firstName,
-            doctorLastName: appointment?.doctor?.lastName,
-            specialization:appointment?.doctor?.specialization,
-            designation:appointment?.doctor?.designation,
-            college:appointment?.doctor?.college,
-             patientImg: appointment?.patient?.img ?? '',
-             patientfirstName: appointment?.patient?.firstName ?? 'N/A',
-             patientLastName: appointment?.patient?.lastName ?? 'N/A',
-             dateOfBirth: appointment?.patient?.dateOfBirth ? moment().diff(moment(appointment?.patient?.dateOfBirth), 'years') : 'N/A',
-             bloodGroup: appointment?.patient?.bloodGroup ?? 'N/A',
-             city: appointment?.patient?.city ?? 'N/A',
-             state: appointment?.patient?.state ?? 'N/A',
-             country: appointment?.patient?.country ?? 'N/A'
-        }
-        const replacementObj = appointmentObj;
-        const subject = `Appointment Confirm With Dr ${appointment?.doctor?.firstName + ' ' + appointment?.doctor?.lastName} at ${appointment.scheduleDate} ${appointment.scheduleTime}`
-        const toMail = [appointment.email, appointment.doctor?.email].filter(Boolean).join(',');
-        await EmailtTransporter({ pathName, replacementObj, toMail, subject })
         return appointment;
     });
+
+    const pathName = path.join(__dirname, '../../../../template/appointment.html')
+    const appointmentObj = {
+        created: moment(result.createdAt).format('LL'),
+        trackingId: result.trackingId,
+        patientType: result.patientType,
+        status: result.status,
+        paymentStatus: result.paymentStatus,
+        prescriptionStatus: result.prescriptionStatus,
+        scheduleDate:moment(result.scheduleDate).format('LL'),
+        scheduleTime:result.scheduleTime,
+        doctorImg: result?.doctor?.img,
+        doctorFirstName: result?.doctor?.firstName,
+        doctorLastName: result?.doctor?.lastName,
+        specialization:result?.doctor?.specialization,
+        designation:result?.doctor?.designation,
+        college:result?.doctor?.college,
+         patientImg: result?.patient?.img ?? '',
+         patientfirstName: result?.patient?.firstName ?? 'N/A',
+         patientLastName: result?.patient?.lastName ?? 'N/A',
+         dateOfBirth: result?.patient?.dateOfBirth ? moment().diff(moment(result?.patient?.dateOfBirth), 'years') : 'N/A',
+         bloodGroup: result?.patient?.bloodGroup ?? 'N/A',
+         city: result?.patient?.city ?? 'N/A',
+         state: result?.patient?.state ?? 'N/A',
+         country: result?.patient?.country ?? 'N/A'
+    }
+    const replacementObj = appointmentObj;
+    const subject = `Appointment Confirm With Dr ${result?.doctor?.firstName + ' ' + result?.doctor?.lastName} at ${result.scheduleDate} ${result.scheduleTime}`
+    const toMail = [result.email, result.doctor?.email].filter(Boolean).join(',');
+    EmailtTransporter({ pathName, replacementObj, toMail, subject }).catch(err => console.error(err));
+
     return result;
 }
 
@@ -160,24 +162,25 @@ const createAppointmentByUnAuthenticateUser = async (payload: any): Promise<Appo
             })
         }
 
-        const appointmentObj = {
-            created: moment(appointment.createdAt).format('LL'),
-            trackingId: appointment.trackingId,
-            patientType: appointment.patientType,
-            status: appointment.status,
-            paymentStatus: appointment.paymentStatus,
-            prescriptionStatus: appointment.prescriptionStatus,
-            scheduleDate:moment(appointment.scheduleDate).format('LL'),
-            scheduleTime:appointment.scheduleTime,
-        }
-        const pathName = path.join(__dirname, '../../../../template/meeting.html')
-        const replacementObj = appointmentObj;
-        const subject = `Appointment Confirm at ${appointment.scheduleDate} ${appointment.scheduleTime}`
-
-        const toMail = `${appointment.email}`;
-        await EmailtTransporter({ pathName, replacementObj, toMail, subject })
         return appointment;
-    })
+    });
+
+    const appointmentObj = {
+        created: moment(result.createdAt).format('LL'),
+        trackingId: result.trackingId,
+        patientType: result.patientType,
+        status: result.status,
+        paymentStatus: result.paymentStatus,
+        prescriptionStatus: result.prescriptionStatus,
+        scheduleDate:moment(result.scheduleDate).format('LL'),
+        scheduleTime:result.scheduleTime,
+    }
+    const pathName = path.join(__dirname, '../../../../template/meeting.html')
+    const replacementObj = appointmentObj;
+    const subject = `Appointment Confirm at ${result.scheduleDate} ${result.scheduleTime}`
+
+    const toMail = `${result.email}`;
+    EmailtTransporter({ pathName, replacementObj, toMail, subject }).catch(err => console.error(err));
 
     return result;
 }

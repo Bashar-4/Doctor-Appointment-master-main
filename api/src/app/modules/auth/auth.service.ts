@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+// Transaction client typing removed; use any to avoid version mismatch
 import prisma from "../../../shared/prisma";
 import ApiError from '../../../errors/apiError';
 import httpStatus from 'http-status';
@@ -85,7 +86,7 @@ const resetPassword = async (payload: any): Promise<{ message: string }> => {
     const currentTime = moment();
     const expiresTime = moment(currentTime).add(4, 'hours');
 
-    await prisma.$transaction(async (tx) => {
+    await prisma.$transaction(async (tx: any) => {
         //Check if the forgotPassword record exists before attempting reset
         const existingForgotPassword = await tx.forgotPassword.findUnique({
             where: { id: isUserExist.id }
@@ -130,7 +131,7 @@ const resetPassword = async (payload: any): Promise<{ message: string }> => {
 const PassworResetConfirm = async (payload: any): Promise<any> => {
     const { userId, uniqueString, password } = payload;
 
-    await prisma.$transaction(async (tx) => {
+    await prisma.$transaction(async (tx: any) => {
         const isUserExist = await tx.auth.findUnique({
             where: { id: userId }
         });

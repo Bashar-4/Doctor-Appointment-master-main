@@ -28,14 +28,6 @@ export const create = async (payload: any): Promise<any> => {
                         },
                     });
 
-                    // Send verification email
-                    try {
-                        const { sendVerificationEmail } = require('./patientVerification.helper');
-                        await sendVerificationEmail(patient);
-                    } catch (error) {
-                        console.error("Failed to send verification email:", error);
-                    }
-
                     return {
                         patient,
                         auth,
@@ -43,6 +35,16 @@ export const create = async (payload: any): Promise<any> => {
                 }
             }
         });
+
+        // Send verification email
+        try {
+            if (data?.patient) {
+                const { sendVerificationEmail } = require('./patientVerification.helper');
+                sendVerificationEmail(data.patient).catch((err: any) => console.error("Failed to send verification email asynchronously:", err));
+            }
+        } catch (error) {
+            console.error("Failed to invoke verification email logic:", error);
+        }
 
         return data;
     } catch (error: any) {

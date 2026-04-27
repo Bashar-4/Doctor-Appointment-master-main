@@ -1,5 +1,6 @@
 import { Doctor, UserRole } from "@prisma/client";
 import prisma from "../../../shared/prisma";
+// Prisma transaction client typing removed to avoid TS issues
 import bcrypt from 'bcryptjs';
 import ApiError from "../../../errors/apiError";
 import httpStatus from "http-status";
@@ -43,7 +44,7 @@ const sendVerificationEmail = async (data: Doctor) => {
 }
 
 const create = async (payload: any): Promise<any> => {
-    const data = await prisma.$transaction(async (tx) => {
+    const data = await prisma.$transaction(async (tx: any) => {
         const { password, ...othersData } = payload;
         const existEmail = await tx.auth.findUnique({ where: { email: othersData.email } });
         if (existEmail) {
@@ -141,7 +142,7 @@ const getDoctor = async (id: string): Promise<Doctor | null> => {
 }
 
 const deleteDoctor = async (id: string): Promise<any> => {
-    const result = await prisma.$transaction(async (tx) => {
+    const result = await prisma.$transaction(async (tx: any) => {
         const patient = await tx.doctor.delete({
             where: {
                 id: id

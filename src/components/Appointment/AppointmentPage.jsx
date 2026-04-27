@@ -110,7 +110,7 @@ const AppointmentPage = () => {
       setCurrent(0);
       dispatch(addInvoice({ ...appointmentData }));
 
-      const goToSuccess = () => navigate(`/booking/success/${appointmentData.id}`);
+      const goToSuccess = () => navigate(`/booking/invoice/${appointmentData.id}`);
       Modal.success({
         className: 'appointment-success-modal',
         title: 'Appointment scheduled',
