@@ -19,7 +19,7 @@ const DoctorPrescriptions = () => {
 	const { data, isLoading } = useGetDoctorPrescriptionQuery();
 	const [deletePrescription, { isLoading: deleteLoading }] = useDeletePrescriptionMutation();
 	const [searchTerm, setSearchTerm] = useState('');
-	const [dateRange, setDateRange] = useState(null);
+	const [dateRange, setDateRange] = useState();
 
 	const filteredData = data?.filter((prescription) => {
 		const matchesSearch =

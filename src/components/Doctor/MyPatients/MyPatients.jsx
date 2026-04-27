@@ -9,7 +9,7 @@ import './MyPatients.css';
 const MyPatients = () => {
     const { data, isLoading } = useGetDoctorPatientsQuery();
     const [searchTerm, setSearchTerm] = useState('');
-    const [selectedPatient, setSelectedPatient] = useState(null);
+    const [selectedPatient, setSelectedPatient] = useState();
     const [isModalVisible, setIsModalVisible] = useState(false);
 
     const getInitPatientName = (item) => {
@@ -25,9 +25,9 @@ const MyPatients = () => {
     const filteredData = data?.filter(patient => {
         const searchLower = searchTerm.toLowerCase();
         const fullName = getInitPatientName(patient).toLowerCase();
-        return fullName.includes(searchLower) || 
-               patient?.email?.toLowerCase().includes(searchLower) ||
-               patient?.mobile?.includes(searchTerm);
+        return fullName.includes(searchLower) ||
+            patient?.email?.toLowerCase().includes(searchLower) ||
+            patient?.mobile?.includes(searchTerm);
     });
 
     const columns = [
@@ -36,9 +36,9 @@ const MyPatients = () => {
             key: 'patient',
             render: (_, record) => (
                 <div className="d-flex align-items-center">
-                    <Avatar 
-                        src={record?.img} 
-                        icon={<FaUser />} 
+                    <Avatar
+                        src={record?.img}
+                        icon={<FaUser />}
                         size={50}
                     />
                     <div className="ms-3">
@@ -96,9 +96,9 @@ const MyPatients = () => {
             fixed: 'right',
             width: 100,
             render: (_, record) => (
-                <Button 
-                    type="primary" 
-                    icon={<FaEye />} 
+                <Button
+                    type="primary"
+                    icon={<FaEye />}
                     size="small"
                     onClick={() => handleViewDetails(record)}
                 >
@@ -179,7 +179,7 @@ const MyPatients = () => {
                 title="Patient Details"
                 open={isModalVisible}
                 onCancel={() => setIsModalVisible(false)}
-                footer={null}
+                footer={ }
                 width={600}
                 className="patient-details-modal"
             >

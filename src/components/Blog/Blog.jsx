@@ -34,7 +34,7 @@ const Blog = () => {
 		if (newPageSize !== size) setSize(newPageSize);
 	};
 
-	let content = null;
+	let content =  ;
 	if (isLoading) {
 		content = (
 			<div className="blog-loading">

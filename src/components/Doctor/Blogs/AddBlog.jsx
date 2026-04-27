@@ -12,11 +12,11 @@ const AddBlog = () => {
     const { data: userData } = useAuthCheck();
     const [createBlog, { isLoading, isError, error, isSuccess }] = useCreateBlogMutation();
     const { register, handleSubmit } = useForm({});
-    const [selectedImage, setSelectedImage] = useState(null);
-    const [file, setFile] = useState(null);
+    const [selectedImage, setSelectedImage] = useState();
+    const [file, setFile] = useState();
     const navigate = useNavigate();
 
-    const onSubmit = async(data) => {
+    const onSubmit = async (data) => {
         if (userData && selectedImage) {
             const formData = new FormData();
             data['userId'] = userData.id;
@@ -38,7 +38,7 @@ const AddBlog = () => {
     }, [isLoading, isError, error, isSuccess])
     return (
         <DashboardLayout>
-       
+
             <div className="card mb-5 p-2 shadow-sm">
                 <form className="row form-row" onSubmit={handleSubmit(onSubmit)}>
                     <div className="col-md-12">

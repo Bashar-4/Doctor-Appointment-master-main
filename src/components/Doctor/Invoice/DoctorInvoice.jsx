@@ -12,7 +12,7 @@ const { RangePicker } = DatePicker;
 const DoctorInvoice = () => {
     const { data, isLoading } = useGetDoctorInvoicesQuery();
     const [searchTerm, setSearchTerm] = useState('');
-    const [dateRange, setDateRange] = useState(null);
+    const [dateRange, setDateRange] = useState();
     const [paymentMethodFilter, setPaymentMethodFilter] = useState('all');
 
     const getPatientName = (invoice) => {
@@ -23,13 +23,13 @@ const DoctorInvoice = () => {
     const filteredData = data?.filter(invoice => {
         const patientName = getPatientName(invoice).toLowerCase();
         const matchesSearch = patientName.includes(searchTerm.toLowerCase());
-        
-        const matchesDateRange = !dateRange || 
+
+        const matchesDateRange = !dateRange ||
             moment(invoice?.createdAt).isBetween(dateRange[0], dateRange[1], 'day', '[]');
-        
-        const matchesPaymentMethod = paymentMethodFilter === 'all' || 
+
+        const matchesPaymentMethod = paymentMethodFilter === 'all' ||
             invoice?.paymentMethod?.toLowerCase() === paymentMethodFilter;
-        
+
         return matchesSearch && matchesDateRange && matchesPaymentMethod;
     });
 
@@ -76,8 +76,8 @@ const DoctorInvoice = () => {
             key: 'patient',
             render: (_, record) => (
                 <div className="d-flex align-items-center">
-                    <Avatar 
-                        src={record?.appointment?.patient?.img} 
+                    <Avatar
+                        src={record?.appointment?.patient?.img}
                         size={40}
                     />
                     <div className="ms-2">
@@ -207,8 +207,8 @@ const DoctorInvoice = () => {
                                     <Select.Option value="cash">Cash</Select.Option>
                                 </Select>
                             </Space>
-                            <Button 
-                                type="primary" 
+                            <Button
+                                type="primary"
                                 icon={<FaDownload />}
                                 onClick={handleExportCSV}
                                 disabled={!filteredData?.length}

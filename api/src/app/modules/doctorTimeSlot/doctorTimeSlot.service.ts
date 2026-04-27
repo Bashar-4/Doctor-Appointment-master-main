@@ -4,7 +4,7 @@ import prisma from "../../../shared/prisma";
 import { DoctorTimeSlot, ScheduleDay } from "@prisma/client";
 import moment from "moment";
 
-const createTimeSlot = async (user: any, payload: any): Promise<DoctorTimeSlot | null> => {
+const createTimeSlot = async (user: any, payload: any): Promise<DoctorTimeSlot |  > => {
     const { userId } = user;
     const isDoctor = await prisma.doctor.findUnique({
         where: {
@@ -17,12 +17,12 @@ const createTimeSlot = async (user: any, payload: any): Promise<DoctorTimeSlot |
 
     const result = await prisma.$transaction(async (tx) => {
         const isAlreadyExist = await tx.doctorTimeSlot.findFirst({
-            where:{
+            where: {
                 doctorId: isDoctor.id,
                 day: payload.day
             }
         })
-        if(isAlreadyExist){
+        if (isAlreadyExist) {
             throw new ApiError(404, 'Time Slot Already Exist Please update or try another day')
         }
 
@@ -62,7 +62,7 @@ const createTimeSlot = async (user: any, payload: any): Promise<DoctorTimeSlot |
     return result;
 }
 
-const deleteTimeSlot = async (id: string): Promise<DoctorTimeSlot | null> => {
+const deleteTimeSlot = async (id: string): Promise<DoctorTimeSlot |  > => {
     const result = await prisma.doctorTimeSlot.delete({
         where: {
             id: id
@@ -71,7 +71,7 @@ const deleteTimeSlot = async (id: string): Promise<DoctorTimeSlot | null> => {
     return result;
 }
 
-const getTimeSlot = async (id: string): Promise<DoctorTimeSlot | null> => {
+const getTimeSlot = async (id: string): Promise<DoctorTimeSlot |  > => {
     const result = await prisma.doctorTimeSlot.findFirst({
         where: {
             id: id
@@ -80,7 +80,7 @@ const getTimeSlot = async (id: string): Promise<DoctorTimeSlot | null> => {
     return result;
 }
 
-const getMyTimeSlot = async (user: any, filter: any): Promise<DoctorTimeSlot[] | null> => {
+const getMyTimeSlot = async (user: any, filter: any): Promise<DoctorTimeSlot[] |  > => {
     const { userId } = user;
     const isDoctor = await prisma.doctor.findUnique({
         where: {
@@ -105,7 +105,7 @@ const getMyTimeSlot = async (user: any, filter: any): Promise<DoctorTimeSlot[] |
     return result;
 }
 
-const getAllTimeSlot = async (): Promise<DoctorTimeSlot[] | null> => {
+const getAllTimeSlot = async (): Promise<DoctorTimeSlot[] |  > => {
     const result = await prisma.doctorTimeSlot.findMany({
         include: {
             timeSlot: true,

@@ -4,6 +4,6 @@ async function main() {
   const appointments = await prisma.appointments.findMany({
     include: { doctor: true, patient: true }
   });
-  console.log(JSON.stringify(appointments, null, 2));
+  console.log(JSON.stringify(appointments,  , 2));
 }
 main().finally(() => prisma.$disconnect());

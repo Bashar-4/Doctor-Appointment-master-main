@@ -12,8 +12,8 @@ const BlogsEdit = () => {
     const { data } = useGetSingleBlogQuery(id);
     const [updateBlog, { isLoading, isError, error, isSuccess }] = useUpdateBlogMutation();
     const { register, handleSubmit } = useForm({});
-    const [selectedImage, setSelectedImage] = useState(null);
-    const [file, setFile] = useState(null);
+    const [selectedImage, setSelectedImage] = useState();
+    const [file, setFile] = useState();
     const navigate = useNavigate();
 
     const onSubmit = (data) => {

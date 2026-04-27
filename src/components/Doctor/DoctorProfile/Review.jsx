@@ -11,8 +11,8 @@ const desc = ['Terrible', 'Poor', 'Average', 'Good', 'Excellent'];
 
 const Review = ({ doctorId }) => {
 	const { register, handleSubmit, reset } = useForm();
-	const [value, setValue] = useState(null);
-	const [recommend, setRecommend] = useState(null);
+	const [value, setValue] = useState();
+	const [recommend, setRecommend] = useState();
 
 	const { data, isError, isLoading } = useGetDoctorReviewsQuery(doctorId);
 	const [createReview, { isSuccess: createIsSuccess, isError: createIsError, error: createError, isLoading: createIsLoading }] = useCreateReviewMutation();
@@ -24,11 +24,11 @@ const Review = ({ doctorId }) => {
 			message.error('Please write your review');
 			return;
 		}
-		if (value === null) {
+		if (value ===  ) {
 			message.error('Please select a rating');
 			return;
 		}
-		if (recommend === null) {
+		if (recommend ===  ) {
 			message.error('Please select if you recommend this doctor');
 			return;
 		}
@@ -48,13 +48,13 @@ const Review = ({ doctorId }) => {
 		}
 		if (createIsSuccess) {
 			message.success('Review submitted successfully!');
-			setRecommend(null);
-			setValue(null);
+			setRecommend();
+			setValue();
 			reset();
 		}
 	}, [createIsLoading, createIsError, createError, createIsSuccess, reset]);
 
-	let content = null;
+	let content =  ;
 	if (isLoading) {
 		content = (
 			<div className="reviews-loading">
@@ -174,7 +174,7 @@ const Review = ({ doctorId }) => {
 							size="large"
 							block
 							loading={createIsLoading}
-							disabled={!value || recommend === null}
+							disabled={!value || recommend ===  }
 							className="review-form__submit"
 						>
 							Submit Review

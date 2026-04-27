@@ -167,16 +167,16 @@ const Schedule = () => {
                 <div className="dashboard-card-header">
                     <h3 className="dashboard-card-title">Schedule Timings</h3>
                     <div className="d-flex gap-2">
-                        <Button 
-                            type="primary" 
+                        <Button
+                            type="primary"
                             icon={<FaPlus />}
                             onClick={() => setIsAddModalOpen(true)}
                         >
                             Add Schedule
                         </Button>
                         {data && data[0]?.timeSlot?.length > 0 && (
-                            <Button 
-                                type="default" 
+                            <Button
+                                type="default"
                                 icon={<FaEdit />}
                                 onClick={openEditModal}
                             >
@@ -197,11 +197,11 @@ const Schedule = () => {
 
                 <Card loading={isLoading}>
                     {isError && <Empty description="Something went wrong loading schedule" />}
-                    
+
                     {!isLoading && !isError && data?.length === 0 && (
                         <Empty description="No schedule set for this day" />
                     )}
-                    
+
                     {!isLoading && !isError && data?.length > 0 && data[0]?.timeSlot && (
                         <div className="schedule-content">
                             {data[0]?.maximumPatient && (
@@ -240,7 +240,7 @@ const Schedule = () => {
                                     <label>Start Time</label>
                                     <TimePicker
                                         format="HH:mm"
-                                        value={item.startTime ? moment(item.startTime, 'HH:mm') : null}
+                                        value={item.startTime ? moment(item.startTime, 'HH:mm') :  }
                                         onChange={(time, timeString) => handleEditStartTime(item.id, timeString)}
                                         style={{ width: '100%' }}
                                         size="large"
@@ -250,7 +250,7 @@ const Schedule = () => {
                                     <label>End Time</label>
                                     <TimePicker
                                         format="HH:mm"
-                                        value={item.endTime ? moment(item.endTime, 'HH:mm') : null}
+                                        value={item.endTime ? moment(item.endTime, 'HH:mm') :  }
                                         onChange={(time, timeString) => handleEditEndTime(item.id, timeString)}
                                         style={{ width: '100%' }}
                                         size="large"
@@ -292,7 +292,7 @@ const Schedule = () => {
                                     <label>Start Time</label>
                                     <TimePicker
                                         format="HH:mm"
-                                        value={item.startTime ? moment(item.startTime, 'HH:mm') : null}
+                                        value={item.startTime ? moment(item.startTime, 'HH:mm') :  }
                                         onChange={(time, timeString) => handleAddStartTime(item.id, timeString)}
                                         style={{ width: '100%' }}
                                         size="large"
@@ -302,7 +302,7 @@ const Schedule = () => {
                                     <label>End Time</label>
                                     <TimePicker
                                         format="HH:mm"
-                                        value={item.endTime ? moment(item.endTime, 'HH:mm') : null}
+                                        value={item.endTime ? moment(item.endTime, 'HH:mm') :  }
                                         onChange={(time, timeString) => handleAddEndTime(item.id, timeString)}
                                         style={{ width: '100%' }}
                                         size="large"

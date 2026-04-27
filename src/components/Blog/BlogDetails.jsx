@@ -15,7 +15,7 @@ const BlogDetails = () => {
     const { id } = useParams();
     const { data, isLoading, isError } = useGetSingleBlogQuery(id);
 
-    let content = null;
+    let content =  ;
     if (!isLoading && isError) content = <div>{message.error('Something went Wrong!')}</div>
     if (!isLoading && !isError && data?.id === undefined) content = <Empty />
     if (!isLoading && !isError && data?.id) content =
@@ -48,7 +48,7 @@ const BlogDetails = () => {
                 <span className="">Tags:</span>
                 <div className="d-flex gap-2">
                     {
-                        Array(4).fill(null).map((_item, index) => (<h5 key={index + 2}>#tag{index}</h5>))
+                        Array(4).fill().map((_item, index) => (<h5 key={index + 2}>#tag{index}</h5>))
                     }
                 </div>
             </div>

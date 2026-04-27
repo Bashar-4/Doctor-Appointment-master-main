@@ -14,7 +14,7 @@ const Appointments = () => {
     const { role } = useAuthCheck();
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState(undefined);
-    const [dateRange, setDateRange] = useState(null);
+    const [dateRange, setDateRange] = useState();
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
 
@@ -32,11 +32,11 @@ const Appointments = () => {
 
         if (searchTerm) {
             result = result.filter(apt => {
-                const searchTarget = role === 'doctor' 
+                const searchTarget = role === 'doctor'
                     ? `${apt.firstName} ${apt.lastName}`.toLowerCase()
                     : `Dr. ${apt.doctor?.firstName} ${apt.doctor?.lastName}`.toLowerCase();
                 return searchTarget.includes(searchTerm.toLowerCase()) ||
-                       apt.trackingId?.toLowerCase().includes(searchTerm.toLowerCase());
+                    apt.trackingId?.toLowerCase().includes(searchTerm.toLowerCase());
             });
         }
 
@@ -124,7 +124,7 @@ const Appointments = () => {
                     )}
                     <div>
                         <div className="fw-bold">
-                            {role === 'doctor' 
+                            {role === 'doctor'
                                 ? `${record.firstName} ${record.lastName}`
                                 : `Dr. ${record.doctor?.firstName} ${record.doctor?.lastName}`}
                         </div>
@@ -187,7 +187,7 @@ const Appointments = () => {
                     >
                         View
                     </Button>
-                    
+
                     {role === 'doctor' && (
                         <>
                             {record.prescriptionStatus === 'notIssued' ? (
@@ -225,9 +225,9 @@ const Appointments = () => {
                     )}
 
                     {role === 'patient' && record.paymentStatus === 'paid' && (
-                         <Link to={`/booking/invoice/${record.id}`}>
+                        <Link to={`/booking/invoice/${record.id}`}>
                             <Button size="small">Invoice</Button>
-                         </Link>
+                        </Link>
                     )}
                 </Space>
             ),
@@ -286,7 +286,7 @@ const Appointments = () => {
                         style={{ width: 180 }}
                         allowClear
                         options={[
-                            { label: 'All Status', value: null },
+                            { label: 'All Status', value:   },
                             { label: 'Pending', value: 'pending' },
                             { label: 'Scheduled', value: 'scheduled' },
                             { label: 'Completed', value: 'Completed' },

@@ -10,7 +10,7 @@ const { RangePicker } = DatePicker;
 
 const Patients = () => {
     const [searchTerm, setSearchTerm] = useState('');
-    const [dateRange, setDateRange] = useState(null);
+    const [dateRange, setDateRange] = useState();
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
 
@@ -82,9 +82,9 @@ const Patients = () => {
             width: 250,
             render: (_, record) => (
                 <div className="patient-info">
-                    <Avatar 
-                        src={record.img} 
-                        icon={<FaUser />} 
+                    <Avatar
+                        src={record.img}
+                        icon={<FaUser />}
                         size={45}
                         className="patient-avatar"
                     />

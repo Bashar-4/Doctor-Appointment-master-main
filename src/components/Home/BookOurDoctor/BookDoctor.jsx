@@ -16,7 +16,7 @@ const BookDoctor = () => {
 	const { data, isError, isLoading } = useGetDoctorsQuery({ limit: 10 });
 	const doctors = data?.doctors;
 	const [addFavourite, { isSuccess, isError: fIsError, error }] = useAddFavouriteMutation();
-	const [selectedId, setSelectedId] = useState(null);
+	const [selectedId, setSelectedId] = useState();
 
 	const handleAddFavourite = (e, id) => {
 		e.preventDefault();
@@ -33,7 +33,7 @@ const BookDoctor = () => {
 		}
 	}, [isSuccess, fIsError, error?.data?.message]);
 
-	let content = null;
+	let content =  ;
 	if (isLoading) {
 		content = (
 			<>
@@ -68,22 +68,22 @@ const BookDoctor = () => {
 			const fullName = `${item?.firstName || ''} ${item?.lastName || ''}`.trim() || 'Doctor';
 			const isFeatured = index < 2;
 			return (
-			<SwiperSlide key={item.id}>
-				<div
-					className={`book-doctor-card${isFeatured ? ' book-doctor-card--featured' : ''}${selectedId === item.id ? ' book-doctor-card--selected' : ''}`}
-					onClick={(e) => {
-						if (!e.target.closest('a, button')) {
-							setSelectedId(prev => prev === item.id ? null : item.id);
-						}
-					}}
-				>
-					{isFeatured && <span className="book-doctor-card__badge">Featured</span>}
-					{selectedId === item.id && (
-						<span className="book-doctor-card__selected-banner">
-							<FaCheckCircle /> Selected
-						</span>
-					)}
-					<Link to={`/doctors/profile/${item?.id}`} className="book-doctor-card__photo-link">
+				<SwiperSlide key={item.id}>
+					<div
+						className={`book-doctor-card${isFeatured ? ' book-doctor-card--featured' : ''}${selectedId === item.id ? ' book-doctor-card--selected' : ''}`}
+						onClick={(e) => {
+							if (!e.target.closest('a, button')) {
+								setSelectedId(prev => prev === item.id ?   : item.id);
+							}
+						}}
+					>
+						{isFeatured && <span className="book-doctor-card__badge">Featured</span>}
+						{selectedId === item.id && (
+							<span className="book-doctor-card__selected-banner">
+								<FaCheckCircle /> Selected
+							</span>
+						)}
+						<Link to={`/doctors/profile/${item?.id}`} className="book-doctor-card__photo-link">
 							<div className="book-doctor-card__photo">
 								{item?.img ? (
 									<img src={item.img} alt={fullName} className="img-fluid" />
@@ -151,7 +151,7 @@ const BookDoctor = () => {
 								Choose from verified specialists and book an appointment at your convenience.
 							</p>
 							<p className="section-doctor-text">
-								Our doctors are experienced, qualified, and committed to your care. 
+								Our doctors are experienced, qualified, and committed to your care.
 								Book a visit online or explore profiles to find the right fit.
 							</p>
 							<Link to="/doctors" className="section-doctor-cta">View all doctors</Link>

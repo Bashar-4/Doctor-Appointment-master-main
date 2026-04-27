@@ -11,21 +11,21 @@ import { clickToCopyClipBoard } from '../../../utils/copyClipBoard';
 import { FaPrint, FaCopy, FaUserMd, FaVideo, FaMapMarkerAlt } from 'react-icons/fa';
 import { useReactToPrint } from 'react-to-print';
 
-/** Safe age in full years from DOB; null if unknown or invalid */
+/** Safe age in full years from DOB;   if unknown or invalid */
 function getAgeFromDateOfBirth(dateOfBirth) {
-	if (dateOfBirth == null || dateOfBirth === '') return null;
+	if (dateOfBirth ==   || dateOfBirth === '') return;
 	const dob = moment(dateOfBirth);
-	if (!dob.isValid()) return null;
+	if (!dob.isValid()) return;
 	const years = moment().diff(dob, 'years');
-	return Number.isFinite(years) && years >= 0 && years < 130 ? years : null;
+	return Number.isFinite(years) && years >= 0 && years < 130 ? years :  ;
 }
 
 function joinLocation(parts) {
-	return parts.filter((p) => p != null && String(p).trim() !== '').join(' · ');
+	return parts.filter((p) => p !=   && String(p).trim() !== '').join(' · ');
 }
 
 const ViewAppointment = () => {
-	const printRef = useRef(null);
+	const printRef = useRef();
 	const { id } = useParams();
 	const { data, isLoading, isError } = useGetSingleAppointmentQuery(id, { skip: !id });
 
@@ -36,14 +36,14 @@ const ViewAppointment = () => {
 	});
 
 	const patientSummary = useMemo(() => {
-		if (!data?.id) return null;
+		if (!data?.id) return;
 		const p = data.patient;
 		const fromRecord = [data.firstName, data.lastName].filter(Boolean).join(' ').trim();
 		const fromPatient = p ? [p.firstName, p.lastName].filter(Boolean).join(' ').trim() : '';
 		const displayName = fromPatient || fromRecord || 'Guest booking';
-		const ageYears = p ? getAgeFromDateOfBirth(p.dateOfBirth) : null;
+		const ageYears = p ? getAgeFromDateOfBirth(p.dateOfBirth) :  ;
 		let ageLabel;
-		if (ageYears != null) {
+		if (ageYears !=  ) {
 			ageLabel = `${ageYears} years old`;
 		} else if (p?.dateOfBirth) {
 			ageLabel = 'Date of birth on file is invalid — update patient profile';
@@ -69,10 +69,10 @@ const ViewAppointment = () => {
 	const doctor = data?.doctor;
 	const doctorName = doctor
 		? [doctor.firstName, doctor.lastName].filter(Boolean).join(' ') || doctor.firstName || doctor.lastName || 'Doctor'
-		: null;
+		:  ;
 	const clinicLocation = joinLocation([doctor?.clinicName, doctor?.clinicAddress, doctor?.city, doctor?.country]);
 
-	let content = null;
+	let content =  ;
 	if (!id) {
 		content = (
 			<div className="view-appointment-error">

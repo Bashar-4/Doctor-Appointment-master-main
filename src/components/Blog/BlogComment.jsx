@@ -8,7 +8,7 @@ const BlogComment = () => {
             <h5 className="mb-5" style={{ fontWeight: '900' }}>COMMENTS</h5>
 
             {
-                Array(4).fill(null).map((_item, index) => (
+                Array(4).fill().map((_item, index) => (
                     <div className='d-flex gap-3 mb-3' key={index + 5}>
                         <div>
                             <img src={userImg} width={80} className='' alt='user imge' />

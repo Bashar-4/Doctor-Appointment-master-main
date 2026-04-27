@@ -22,7 +22,7 @@ const categories = [
 const BlogAside = ({ setSearchTerm }) => {
     const { data, isError, isLoading } = useGetAllBlogsQuery({ limit: 4 });
     const blogData = data?.blogs
-    let content = null;
+    let content =  ;
     if (!isLoading && isError) content = <div>{message.error('Something went Wrong!')}</div>
     if (!isLoading && !isError && blogData?.length === 0) content = <Empty />
     if (!isLoading && !isError && blogData?.length > 0) content =
@@ -30,7 +30,7 @@ const BlogAside = ({ setSearchTerm }) => {
             {blogData && blogData?.map((item, index) => (
                 <div className="d-flex gap-2 align-items-center mb-2" key={item?.id + index}>
 
-                    <div style={{ maxWidth: '4rem', height:'80px', overflow:'hidden' }}>
+                    <div style={{ maxWidth: '4rem', height: '80px', overflow: 'hidden' }}>
                         <img src={item?.img} alt={item?.title} className="w-100 h-100 rounded image-hover object-fit-cover" />
                     </div>
 
@@ -80,7 +80,7 @@ const BlogAside = ({ setSearchTerm }) => {
                 <h5 className="mb-3" style={{ fontWeight: '900' }}>TAGS</h5>
                 <div className="d-flex flex-wrap gap-3">
                     {
-                        Array(6).fill(null).map((_item, index) => (
+                        Array(6).fill().map((_item, index) => (
                             <button key={index + 2} className="btn text-black px-3 py-1 btn-sm" style={{ background: '#e5e5e5' }}>{'tags' + index}</button>
 
                         ))

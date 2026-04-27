@@ -17,7 +17,7 @@ const SelectDoctor = ({ selectedDoctor, onSelect }) => {
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [specialtyFilter, setSpecialtyFilter] = useState(undefined);
   const [page, setPage] = useState(1);
-  const searchTimeoutRef = useRef(null);
+  const searchTimeoutRef = useRef();
 
   const queryParams = useMemo(
     () => ({
@@ -79,8 +79,8 @@ const SelectDoctor = ({ selectedDoctor, onSelect }) => {
         />
         <Select
           placeholder="Filter by specialty"
-          options={[{ label: 'All specialties', value: null }, ...doctorSpecialistOptions]}
-          value={specialtyFilter ?? null}
+          options={[{ label: 'All specialties', value:   }, ...doctorSpecialistOptions]}
+          value={specialtyFilter ??  }
           onChange={handleSpecialtyChange}
           allowClear
           className="select-doctor-filter"
@@ -134,14 +134,14 @@ const SelectDoctor = ({ selectedDoctor, onSelect }) => {
                         )}
                         {isSelected && <div className="selected-badge">Selected</div>}
                       </div>
-                      
+
                       <div className="doctor-card-info">
                         <h4 className="doctor-name">Dr. {fullName}</h4>
                         <p className="doctor-specialty">
                           <FaBriefcaseMedical className="me-2" />
                           {doc.specialization || 'Medical Specialist'}
                         </p>
-                        
+
                         <div className="doctor-meta-grid">
                           <div className="meta-item">
                             <FaGraduationCap />
@@ -161,10 +161,10 @@ const SelectDoctor = ({ selectedDoctor, onSelect }) => {
                             {doc.experienceHospitalName}
                           </p>
                         )}
-                        
-                        <Button 
-                          type={isSelected ? "primary" : "default"} 
-                          block 
+
+                        <Button
+                          type={isSelected ? "primary" : "default"}
+                          block
                           className="mt-3 select-btn"
                         >
                           {isSelected ? 'Confirmed' : 'Select Doctor'}

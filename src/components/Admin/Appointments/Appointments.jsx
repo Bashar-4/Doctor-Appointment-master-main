@@ -11,7 +11,7 @@ const { RangePicker } = DatePicker;
 const AdminAppointments = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState(undefined);
-    const [dateRange, setDateRange] = useState(null);
+    const [dateRange, setDateRange] = useState();
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
 
@@ -40,7 +40,7 @@ const AdminAppointments = () => {
     }, [appointments, dateRange]);
 
     const statusOptions = [
-        { label: 'All Status', value: null },
+        { label: 'All Status', value:   },
         { label: 'Pending', value: 'pending' },
         { label: 'Scheduled', value: 'scheduled' },
         { label: 'Confirmed', value: 'confirmed' },

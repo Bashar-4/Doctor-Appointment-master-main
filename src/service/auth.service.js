@@ -1,5 +1,5 @@
-import {authKey} from '../constant/storageKey';
-import {decodeToken} from '../utils/jwt';
+import { authKey } from '../constant/storageKey';
+import { decodeToken } from '../utils/jwt';
 import { getFromLocalStorage, setLocalStorage } from '../utils/local-storage';
 export const setUserInfo = ({ accessToken }) => {
     return setLocalStorage(authKey, accessToken);
@@ -11,7 +11,7 @@ export const getUserInfo = () => {
         const decodedToken = decodeToken(authToken);
         return decodedToken
     } else {
-        return null
+        return
     }
 }
 export const isLoggedIn = () => {

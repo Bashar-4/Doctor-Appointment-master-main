@@ -8,7 +8,7 @@ import './Specialites.css';
 
 const Specialites = () => {
     const [isModalVisible, setIsModalVisible] = useState(false);
-    const [editingSpecialty, setEditingSpecialty] = useState(null);
+    const [editingSpecialty, setEditingSpecialty] = useState();
     const [form] = Form.useForm();
 
     const { data: doctorsData } = useGetDoctorsQuery({ limit: 100 });
@@ -20,7 +20,7 @@ const Specialites = () => {
     }));
 
     const handleAdd = () => {
-        setEditingSpecialty(null);
+        setEditingSpecialty();
         form.resetFields();
         setIsModalVisible(true);
     };
@@ -123,7 +123,7 @@ const Specialites = () => {
                 title={editingSpecialty ? 'Edit Specialty' : 'Add Specialty'}
                 open={isModalVisible}
                 onCancel={() => setIsModalVisible(false)}
-                footer={null}
+                footer={ }
             >
                 <Form
                     form={form}

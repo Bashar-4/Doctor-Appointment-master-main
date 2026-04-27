@@ -45,7 +45,7 @@ const About = () => {
 		}
 	];
 
-	let doctorContent = null;
+	let doctorContent =  ;
 	if (doctorIsLoading && (!apiDoctors || apiDoctors.length === 0)) {
 		doctorContent = (
 			<div className="text-center py-5">
@@ -97,7 +97,7 @@ const About = () => {
 		<>
 			<Header />
 			<SubHeader title="About us" subtitle="Learn more about our mission and values" />
-			
+
 			{/* Mission Section */}
 			<section className="about-mission">
 				<div className="container">
@@ -106,12 +106,12 @@ const About = () => {
 							<span className="about-label">Who we are</span>
 							<h2 className="about-heading">MediConnect: Exceptional Healthcare for Everyone</h2>
 							<p className="about-text">
-								MediConnect is a team of dedicated healthcare professionals committed to providing compassionate, 
-								patient-centered care. Under the leadership of Bashar Alam, we combine medical excellence 
+								MediConnect is a team of dedicated healthcare professionals committed to providing compassionate,
+								patient-centered care. Under the leadership of Bashar Alam, we combine medical excellence
 								with genuine care for each patient's wellbeing.
 							</p>
 							<p className="about-text">
-								Our state-of-the-art facility offers comprehensive medical services, from preventive care 
+								Our state-of-the-art facility offers comprehensive medical services, from preventive care
 								to specialized treatments, all delivered by experienced doctors who truly care about your health.
 							</p>
 							<div className="about-features">

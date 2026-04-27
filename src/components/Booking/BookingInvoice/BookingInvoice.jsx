@@ -11,7 +11,7 @@ import { FaPrint } from "react-icons/fa";
 import { useReactToPrint } from "react-to-print";
 
 const BookingInvoice = () => {
-    const printRef = useRef(null);
+    const printRef = useRef();
     const { id } = useParams();
     const { data, isLoading, isError } = useGetAppointmentedPaymentInfoQuery(id);
 
@@ -21,7 +21,7 @@ const BookingInvoice = () => {
         documentTitle: () => 'Booking-invoice',
     });
 
-    let content = null;
+    let content =  ;
     if (isLoading) content = <div>Loading ...</div>
     if (!isLoading && isError) content = <div>Something went Wrong!</div>
     if (!isLoading && !isError && !data) content = <Empty />
@@ -51,7 +51,7 @@ const BookingInvoice = () => {
                                 <div className="invoice-info">
                                     <strong className="customer-text">Invoice From</strong>
                                     <p className="invoice-details invoice-details-two">
-                                        Dr. {data?.appointment?.doctor?.firstName ? `${data?.appointment?.doctor?.firstName} ${data?.appointment?.doctor?.lastName}`: ' Of MediConnect'} <br />
+                                        Dr. {data?.appointment?.doctor?.firstName ? `${data?.appointment?.doctor?.firstName} ${data?.appointment?.doctor?.lastName}` : ' Of MediConnect'} <br />
                                         {data?.appointment?.doctor?.address ? data?.appointment?.doctor?.address : "Sylhet, Dhaka ,BD,3214"}, {data?.appointment?.doctor?.city && data?.appointment?.doctor?.city},<br />
                                         {data?.appointment?.doctor?.country && data?.appointment?.doctor?.country} <br />
                                     </p>
@@ -140,7 +140,7 @@ const BookingInvoice = () => {
     return (
         <>
             <Header />
-            <div className="content" style={{ marginBottom: '7rem', marginTop:'10rem' }}>
+            <div className="content" style={{ marginBottom: '7rem', marginTop: '10rem' }}>
                 <div className="d-flex justify-content-end mb-4" style={{ marginRight: '8rem' }}>
                     <Button type="primary" icon={<FaPrint />} onClick={handlePrint}>
                         Print

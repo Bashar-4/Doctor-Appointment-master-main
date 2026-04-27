@@ -37,7 +37,7 @@ const AppointmentPage = () => {
   const dispatch = useDispatch();
   const { data, role } = useAuthCheck();
   const [current, setCurrent] = useState(0);
-  const [selectedDoctor, setSelectedDoctor] = useState(null);
+  const [selectedDoctor, setSelectedDoctor] = useState();
   const [selectedDate, setSelectedDate] = useState('');
   const [selectTime, setSelectTime] = useState('');
   const [isCheck, setIsChecked] = useState(false);
@@ -104,7 +104,7 @@ const AppointmentPage = () => {
     if (isSuccess && appointmentData?.id) {
       message.success('Appointment scheduled successfully');
       setSelectValue(initialValue);
-      setSelectedDoctor(null);
+      setSelectedDoctor();
       setSelectedDate('');
       setSelectTime('');
       setCurrent(0);

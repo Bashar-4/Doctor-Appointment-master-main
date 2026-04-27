@@ -21,11 +21,11 @@ const doctorsList = [
 const OurDoctors = () => {
 	const { data, isLoading, isError } = useGetDoctorsQuery({ limit: 10 });
 	const apiDoctors = data?.doctors;
-	
+
 	// Use API doctors if available, otherwise use our static list for rebranding
 	const doctors = (apiDoctors && apiDoctors.length > 0) ? apiDoctors : doctorsList;
 
-	let content = null;
+	let content =  ;
 	if (isLoading && (!apiDoctors || apiDoctors.length === 0)) {
 		content = (
 			<>

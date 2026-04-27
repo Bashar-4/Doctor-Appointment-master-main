@@ -31,12 +31,12 @@ const sendVerificationEmail = async (data: Doctor) => {
     })
     if (verficationData) {
         const pathName = path.join(__dirname, '../../../../template/verify.html',)
-        const obj = {link: url};
+        const obj = { link: url };
         const subject = "Email Verification"
         const toMail = data.email;
-        try{
-            await EmailtTransporter({pathName, replacementObj: obj, toMail, subject})
-        }catch(err){
+        try {
+            await EmailtTransporter({ pathName, replacementObj: obj, toMail, subject })
+        } catch (err) {
             console.log(err);
             throw new ApiError(httpStatus.INTERNAL_SERVER_ERROR, 'Unable to send email !');
         }
@@ -132,7 +132,7 @@ const getAllDoctors = async (filters: IDoctorFilters, options: IOption): Promise
     }
 }
 
-const getDoctor = async (id: string): Promise<Doctor | null> => {
+const getDoctor = async (id: string): Promise<Doctor |  > => {
     const result = await prisma.doctor.findUnique({
         where: {
             id: id

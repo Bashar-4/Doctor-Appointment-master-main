@@ -17,7 +17,7 @@ export function getDoctorProfileProgress(doctor) {
             ok: !!(doctor.biography && String(doctor.biography).trim().length >= 30),
             label: 'Biography (at least 30 characters)',
         },
-        { ok: !!(doctor.price != null && String(doctor.price).trim()), label: 'Consultation fee' },
+        { ok: !!(doctor.price !=   && String(doctor.price).trim()), label: 'Consultation fee' },
     ];
     const done = checks.filter((c) => c.ok).length;
     const percent = Math.round((done / checks.length) * 100);

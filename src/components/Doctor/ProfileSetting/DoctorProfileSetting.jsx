@@ -17,9 +17,9 @@ const DoctorProfileSetting = () => {
     const { register, handleSubmit } = useForm({});
     const [userId, setUserId] = useState('');
     const [selectValue, setSelectValue] = useState({});
-    const [date, setDate] = useState(null);
-    const [selectedImage, setSelectedImage] = useState(null);
-    const [file, setFile] = useState(null);
+    const [date, setDate] = useState();
+    const [selectedImage, setSelectedImage] = useState();
+    const [file, setFile] = useState();
 
     useEffect(() => {
         if (data) {
@@ -32,7 +32,7 @@ const DoctorProfileSetting = () => {
     const handleChange = (e) => {
         setSelectValue({ ...selectValue, [e.target.name]: e.target.value })
     }
-    const onChange = (date, dateString) => { 
+    const onChange = (date, dateString) => {
         setDate(moment(dateString).format());
     };
 
@@ -41,7 +41,7 @@ const DoctorProfileSetting = () => {
         obj.price && obj.price.toString();
         const newObj = { ...obj, ...selectValue };
         date && (newObj['dob'] = date);
-        newObj["services"] = Array.isArray(selectedItems) ? selectedItems.join(',') : null;
+        newObj["services"] = Array.isArray(selectedItems) ? selectedItems.join(',') :  ;
         const changedValue = Object.fromEntries(Object.entries(newObj).filter(([key, value]) => value !== ''));
         const formData = new FormData();
         selectedImage && formData.append('file', file);

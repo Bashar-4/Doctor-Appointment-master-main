@@ -9,13 +9,13 @@ import './Transactions.css';
 const { RangePicker } = DatePicker;
 
 const Transactions = () => {
-    const [dateRange, setDateRange] = useState(null);
+    const [dateRange, setDateRange] = useState();
     const [statusFilter, setStatusFilter] = useState(undefined);
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
 
     const { data, isLoading } = useGetAllAppointmentsQuery({ limit: 100 });
-    
+
     const appointments = data?.appointments || [];
 
     const transactions = useMemo(() => {
@@ -29,18 +29,18 @@ const Transactions = () => {
 
     const filteredTransactions = useMemo(() => {
         let result = transactions;
-        
+
         if (dateRange) {
             result = result.filter(trans => {
                 const transDate = moment(trans.createdAt);
                 return transDate.isBetween(dateRange[0], dateRange[1], 'day', '[]');
             });
         }
-        
+
         if (statusFilter) {
             result = result.filter(trans => trans.paymentStatus === statusFilter);
         }
-        
+
         return result;
     }, [transactions, dateRange, statusFilter]);
 
@@ -48,7 +48,7 @@ const Transactions = () => {
         const totalRevenue = filteredTransactions.reduce((sum, t) => sum + (t.paymentInfo?.totalAmount || 0), 0);
         const paidCount = filteredTransactions.filter(t => t.paymentStatus === 'paid').length;
         const unpaidCount = filteredTransactions.filter(t => t.paymentStatus === 'unpaid').length;
-        
+
         return {
             total: filteredTransactions.length,
             totalRevenue,
@@ -199,7 +199,7 @@ const Transactions = () => {
                         style={{ width: 150 }}
                         allowClear
                         options={[
-                            { label: 'All Status', value: null },
+                            { label: 'All Status', value:   },
                             { label: 'Paid', value: 'paid' },
                             { label: 'Unpaid', value: 'unpaid' },
                         ]}

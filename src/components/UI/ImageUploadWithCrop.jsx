@@ -6,11 +6,11 @@ import imageCompression from 'browser-image-compression';
 import './ImageUploadWithCrop.css';
 
 const ImageUploadWithCrop = ({ onImageCropped, aspect = 1, maxSizeMB = 1, cropShape = 'rect', visible, onCancel }) => {
-    const [imageSrc, setImageSrc] = useState(null);
+    const [imageSrc, setImageSrc] = useState();
     const [crop, setCrop] = useState({ x: 0, y: 0 });
     const [zoom, setZoom] = useState(1);
     const [rotation, setRotation] = useState(0);
-    const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
+    const [croppedAreaPixels, setCroppedAreaPixels] = useState();
     const [loading, setLoading] = useState(false);
 
     const onCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
@@ -67,7 +67,7 @@ const ImageUploadWithCrop = ({ onImageCropped, aspect = 1, maxSizeMB = 1, cropSh
             });
         } catch (e) {
             console.error('Error cropping image:', e);
-            return null;
+            return;
         }
     };
 
@@ -91,8 +91,8 @@ const ImageUploadWithCrop = ({ onImageCropped, aspect = 1, maxSizeMB = 1, cropSh
             const finalFile = new File([compressedFile], 'image.jpg', { type: 'image/jpeg' });
 
             onImageCropped(finalFile, URL.createObjectURL(compressedFile));
-            
-            setImageSrc(null);
+
+            setImageSrc();
             setCrop({ x: 0, y: 0 });
             setZoom(1);
             setRotation(0);
@@ -111,12 +111,12 @@ const ImageUploadWithCrop = ({ onImageCropped, aspect = 1, maxSizeMB = 1, cropSh
             title="Upload and Crop Image"
             open={visible}
             onCancel={() => {
-                setImageSrc(null);
+                setImageSrc();
                 onCancel();
             }}
             footer={[
                 <Button key="cancel" onClick={() => {
-                    setImageSrc(null);
+                    setImageSrc();
                     onCancel();
                 }}>
                     Cancel
@@ -191,7 +191,7 @@ const ImageUploadWithCrop = ({ onImageCropped, aspect = 1, maxSizeMB = 1, cropSh
                             <Button icon={<FaRedo />} onClick={() => setRotation(rotation + 90)}>
                                 Rotate Right
                             </Button>
-                            <Button onClick={() => setImageSrc(null)}>
+                            <Button onClick={() => setImageSrc()}>
                                 Change Image
                             </Button>
                         </div>

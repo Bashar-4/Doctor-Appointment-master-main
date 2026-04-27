@@ -4,9 +4,9 @@
 // import { createContext, useEffect } from "react"
 
 // const INITIAL_STATE = {
-//     user: JSON.parse(localStorage.getItem('user')) || null,
+//     user: JSON.parse(localStorage.getItem('user')) ||  ,
 //     loading: false,
-//     error: null,
+//     error:  ,
 // }
 
 // export const AuthContext = createContext(INITIAL_STATE);
@@ -15,9 +15,9 @@
 //     switch (action.type) {
 //         case "LOGIN_START":
 //             return {
-//                 user: null,
+//                 user:  ,
 //                 loading: true,
-//                 error: null,
+//                 error:  ,
 //             }
 //         case "LOGIN_SUCCESS":     
 //             return {
@@ -27,15 +27,15 @@
 //             }
 //         case "LOGIN_FAILURE":
 //             return {
-//                 user: null,
+//                 user:  ,
 //                 loading: false,
 //                 error: action.payload
 //             }
 //         case "LOGOUT": 
 //             return {
-//                 user: null,
+//                 user:  ,
 //                 loading: false,
-//                 error: null,
+//                 error:  ,
 //             }
 //         default:
 //             return state;

@@ -7,17 +7,17 @@ import { EmailtTransporter } from "../../../helpers/emailTransporter";
 import * as path from 'path';
 import config from "../../../config";
 
-const createAppointment = async (payload: any): Promise<Appointments | null | any> => {
+const createAppointment = async (payload: any): Promise<Appointments |   | any> => {
 
     const { patientInfo, payment } = payload;
-    if(patientInfo.patientId){
+    if (patientInfo.patientId) {
         const isUserExist = await prisma.patient.findUnique({
             where: {
                 id: patientInfo.patientId
             }
         })
         if (!isUserExist) {
-            patientInfo['patientId'] = null
+            patientInfo['patientId'] =  
         }
     }
 
@@ -31,7 +31,7 @@ const createAppointment = async (payload: any): Promise<Appointments | null | an
         throw new ApiError(httpStatus.NOT_FOUND, 'Doctor Account is not found !!')
     }
     patientInfo['paymentStatus'] = paymentStatus.paid;
-  
+
     const result = await prisma.$transaction(async (tx) => {
         const previousAppointment = await tx.appointments.findFirst({
             orderBy: { createdAt: 'desc' },
@@ -82,22 +82,22 @@ const createAppointment = async (payload: any): Promise<Appointments | null | an
         status: result.status,
         paymentStatus: result.paymentStatus,
         prescriptionStatus: result.prescriptionStatus,
-        scheduleDate:moment(result.scheduleDate).format('LL'),
-        scheduleTime:result.scheduleTime,
+        scheduleDate: moment(result.scheduleDate).format('LL'),
+        scheduleTime: result.scheduleTime,
         doctorImg: result?.doctor?.img,
         doctorFirstName: result?.doctor?.firstName,
         doctorLastName: result?.doctor?.lastName,
-        specialization:result?.doctor?.specialization,
-        designation:result?.doctor?.designation,
-        college:result?.doctor?.college,
-         patientImg: result?.patient?.img ?? '',
-         patientfirstName: result?.patient?.firstName ?? 'N/A',
-         patientLastName: result?.patient?.lastName ?? 'N/A',
-         dateOfBirth: result?.patient?.dateOfBirth ? moment().diff(moment(result?.patient?.dateOfBirth), 'years') : 'N/A',
-         bloodGroup: result?.patient?.bloodGroup ?? 'N/A',
-         city: result?.patient?.city ?? 'N/A',
-         state: result?.patient?.state ?? 'N/A',
-         country: result?.patient?.country ?? 'N/A'
+        specialization: result?.doctor?.specialization,
+        designation: result?.doctor?.designation,
+        college: result?.doctor?.college,
+        patientImg: result?.patient?.img ?? '',
+        patientfirstName: result?.patient?.firstName ?? 'N/A',
+        patientLastName: result?.patient?.lastName ?? 'N/A',
+        dateOfBirth: result?.patient?.dateOfBirth ? moment().diff(moment(result?.patient?.dateOfBirth), 'years') : 'N/A',
+        bloodGroup: result?.patient?.bloodGroup ?? 'N/A',
+        city: result?.patient?.city ?? 'N/A',
+        state: result?.patient?.state ?? 'N/A',
+        country: result?.patient?.country ?? 'N/A'
     }
     const replacementObj = appointmentObj;
     const subject = `Appointment Confirm With Dr ${result?.doctor?.firstName + ' ' + result?.doctor?.lastName} at ${result.scheduleDate} ${result.scheduleTime}`
@@ -107,16 +107,16 @@ const createAppointment = async (payload: any): Promise<Appointments | null | an
     return result;
 }
 
-const createAppointmentByUnAuthenticateUser = async (payload: any): Promise<Appointments | null> => {
+const createAppointmentByUnAuthenticateUser = async (payload: any): Promise<Appointments |  > => {
     const { patientInfo, payment } = payload;
-    if(patientInfo.patientId){
+    if (patientInfo.patientId) {
         const isUserExist = await prisma.patient.findUnique({
             where: {
                 id: patientInfo.patientId
             }
         })
         if (!isUserExist) {
-            patientInfo['patientId'] = null
+            patientInfo['patientId'] =  
         }
     }
 
@@ -141,7 +141,7 @@ const createAppointmentByUnAuthenticateUser = async (payload: any): Promise<Appo
         if (!doctorForFee) {
             throw new ApiError(httpStatus.NOT_FOUND, 'Doctor Account is not found !!');
         }
-        const docFee = doctorForFee.price != null ? Number(doctorForFee.price) : 60;
+        const docFee = doctorForFee.price !=   ? Number(doctorForFee.price) : 60;
 
         const appointment = await tx.appointments.create({
             data: patientInfo,
@@ -172,8 +172,8 @@ const createAppointmentByUnAuthenticateUser = async (payload: any): Promise<Appo
         status: result.status,
         paymentStatus: result.paymentStatus,
         prescriptionStatus: result.prescriptionStatus,
-        scheduleDate:moment(result.scheduleDate).format('LL'),
-        scheduleTime:result.scheduleTime,
+        scheduleDate: moment(result.scheduleDate).format('LL'),
+        scheduleTime: result.scheduleTime,
     }
     const pathName = path.join(__dirname, '../../../../template/meeting.html')
     const replacementObj = appointmentObj;
@@ -185,7 +185,7 @@ const createAppointmentByUnAuthenticateUser = async (payload: any): Promise<Appo
     return result;
 }
 
-const getAllAppointments = async (): Promise<Appointments[] | null> => {
+const getAllAppointments = async (): Promise<Appointments[] |  > => {
     const result = await prisma.appointments.findMany({
         include: {
             payment: true,
@@ -196,7 +196,7 @@ const getAllAppointments = async (): Promise<Appointments[] | null> => {
     return result;
 }
 
-const getAppointment = async (id: string): Promise<Appointments | null> => {
+const getAppointment = async (id: string): Promise<Appointments |  > => {
     const result = await prisma.appointments.findUnique({
         where: {
             id: id
@@ -209,7 +209,7 @@ const getAppointment = async (id: string): Promise<Appointments | null> => {
     return result;
 }
 
-const getAppointmentByTrackingId = async (data: any): Promise<Appointments | null> => {
+const getAppointmentByTrackingId = async (data: any): Promise<Appointments |  > => {
     const { id } = data;
 
     const result = await prisma.appointments.findUnique({
@@ -243,7 +243,7 @@ const getAppointmentByTrackingId = async (data: any): Promise<Appointments | nul
     return result;
 }
 
-const getPatientAppointmentById = async (user: any): Promise<Appointments[] | null> => {
+const getPatientAppointmentById = async (user: any): Promise<Appointments[] |  > => {
     const { userId } = user;
     const isPatient = await prisma.patient.findUnique({
         where: {
@@ -326,7 +326,7 @@ const getPatientPaymentInfo = async (user: any): Promise<Payment[]> => {
     });
     return result;
 }
-const getDoctorInvoices = async (user: any): Promise<Payment[] | null> => {
+const getDoctorInvoices = async (user: any): Promise<Payment[] |  > => {
     const { userId } = user;
     const isUserExist = await prisma.doctor.findUnique({
         where: { id: userId }
@@ -372,7 +372,7 @@ const updateAppointment = async (id: string, payload: Partial<Appointments>): Pr
 }
 
 //doctor Side
-const getDoctorAppointmentsById = async (user: any, filter: any): Promise<Appointments[] | null> => {
+const getDoctorAppointmentsById = async (user: any, filter: any): Promise<Appointments[] |  > => {
     const { userId } = user;
     const isDoctor = await prisma.doctor.findUnique({
         where: {
@@ -445,7 +445,7 @@ const getDoctorPatients = async (user: any): Promise<Patient[]> => {
     return patientList;
 }
 
-const updateAppointmentByDoctor = async (user: any, payload: Partial<Appointments>): Promise<Appointments | null> => {
+const updateAppointmentByDoctor = async (user: any, payload: Partial<Appointments>): Promise<Appointments |  > => {
     const { userId } = user;
     const isDoctor = await prisma.doctor.findUnique({
         where: {

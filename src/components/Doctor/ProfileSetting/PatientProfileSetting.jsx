@@ -17,11 +17,11 @@ const PatientProfileSetting = () => {
     const [selectBloodGroup, setSelectBloodGroup] = useState('');
     const [selectValue, setSelectValue] = useState({})
     const [updatePatient, { isSuccess, isError, error, isLoading }] = useUpdatePatientMutation();
-    const [date, setDate] = useState(null);
-    const [selectedImage, setSelectedImage] = useState(null);
-    const [file, setFile] = useState(null);
+    const [date, setDate] = useState();
+    const [selectedImage, setSelectedImage] = useState();
+    const [file, setFile] = useState();
 
-    const onChange = (date, dateString) => { 
+    const onChange = (date, dateString) => {
         setDate(moment(dateString).format());
     };
 
@@ -72,7 +72,7 @@ const PatientProfileSetting = () => {
                                     <img src={selectedImage ? selectedImage : data?.img || pImage} alt="" />
                                 </Link>
                                 <div className="mt-3">
-                                    <ImageUpload setSelectedImage={setSelectedImage} setFile={setFile}/>
+                                    <ImageUpload setSelectedImage={setSelectedImage} setFile={setFile} />
                                 </div>
                             </div>
                         </div>

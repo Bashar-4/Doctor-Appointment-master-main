@@ -14,11 +14,11 @@ import { doctorSpecialistOptions } from '../../../constant/global';
 const ProfileSetting = () => {
     const { role, data } = useAuthCheck();
     const [form] = Form.useForm();
-    const [imageFile, setImageFile] = useState(null);
-    const [imagePreview, setImagePreview] = useState(data?.img || null);
+    const [imageFile, setImageFile] = useState();
+    const [imagePreview, setImagePreview] = useState(data?.img ||  );
     const [isImageModalVisible, setIsImageModalVisible] = useState(false);
     const [selectedServices, setSelectedServices] = useState([]);
-    
+
     const [updateDoctor, { isLoading: doctorLoading }] = useUpdateDoctorMutation();
     const [updatePatient, { isLoading: patientLoading }] = useUpdatePatientMutation();
 
@@ -32,7 +32,7 @@ const ProfileSetting = () => {
                 email: data.email,
                 phone: data.phone,
                 gender: data.gender,
-                dob: data.dob ? moment(data.dob) : null,
+                dob: data.dob ? moment(data.dob) :  ,
                 address: data.address,
                 city: data.city,
                 state: data.state,
@@ -71,7 +71,7 @@ const ProfileSetting = () => {
     const handleSubmit = async (values) => {
         try {
             const formData = new FormData();
-            
+
             if (imageFile) {
                 formData.append('file', imageFile);
             }

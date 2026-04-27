@@ -18,7 +18,7 @@ const create = async (user: any, payload: Reviews): Promise<Reviews> => {
             id: payload.doctorId
         }
     })
-    if(isUserExist){
+    if (isUserExist) {
         payload.patientId = isUserExist.id;
     }
     if (!isDoctorExist) {
@@ -30,7 +30,7 @@ const create = async (user: any, payload: Reviews): Promise<Reviews> => {
     return result
 }
 
-const getAllReviews = async (options: IOption): Promise<Reviews[] | null> => {
+const getAllReviews = async (options: IOption): Promise<Reviews[] |  > => {
     const limit = Number(options.limit) || 10;
     const result = await prisma.reviews.findMany({
         take: limit,
@@ -54,7 +54,7 @@ const getAllReviews = async (options: IOption): Promise<Reviews[] | null> => {
     return result;
 }
 
-const getSingleReview = async (id: string): Promise<Reviews | null> => {
+const getSingleReview = async (id: string): Promise<Reviews |  > => {
     const result = await prisma.reviews.findUnique({
         where: {
             id: id
@@ -77,7 +77,7 @@ const getSingleReview = async (id: string): Promise<Reviews | null> => {
     return result;
 }
 
-const getDoctorReviews = async (id: string): Promise<Reviews[] | null> => {
+const getDoctorReviews = async (id: string): Promise<Reviews[] |  > => {
     const isUserExist = await prisma.doctor.findUnique({
         where: {
             id: id

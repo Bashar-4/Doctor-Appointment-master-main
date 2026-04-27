@@ -13,10 +13,10 @@ const Doctors = () => {
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
     const [isModalVisible, setIsModalVisible] = useState(false);
-    const [editingDoctor, setEditingDoctor] = useState(null);
+    const [editingDoctor, setEditingDoctor] = useState();
     const [form] = Form.useForm();
-    const [imageFile, setImageFile] = useState(null);
-    const [imagePreview, setImagePreview] = useState(null);
+    const [imageFile, setImageFile] = useState();
+    const [imagePreview, setImagePreview] = useState();
     const [isImageModalVisible, setIsImageModalVisible] = useState(false);
 
     const queryParams = useMemo(() => ({
@@ -33,9 +33,9 @@ const Doctors = () => {
     const meta = data?.meta || {};
 
     const handleAddDoctor = () => {
-        setEditingDoctor(null);
-        setImageFile(null);
-        setImagePreview(null);
+        setEditingDoctor();
+        setImageFile();
+        setImagePreview();
         form.resetFields();
         setIsModalVisible(true);
     };
@@ -58,9 +58,9 @@ const Doctors = () => {
     const handleSubmit = async (values) => {
         try {
             const formData = new FormData();
-            
+
             Object.keys(values).forEach(key => {
-                if (values[key] !== undefined && values[key] !== null) {
+                if (values[key] !== undefined && values[key] !==  ) {
                     formData.append(key, values[key]);
                 }
             });
@@ -79,8 +79,8 @@ const Doctors = () => {
 
             setIsModalVisible(false);
             form.resetFields();
-            setImageFile(null);
-            setImagePreview(null);
+            setImageFile();
+            setImagePreview();
             refetch();
         } catch (error) {
             message.error('Failed to save doctor');
@@ -108,9 +108,9 @@ const Doctors = () => {
             width: 250,
             render: (_, record) => (
                 <div className="doctor-info">
-                    <Avatar 
-                        src={record.img} 
-                        icon={<FaUserMd />} 
+                    <Avatar
+                        src={record.img}
+                        icon={<FaUserMd />}
                         size={50}
                         className="doctor-avatar"
                     />
@@ -205,7 +205,7 @@ const Doctors = () => {
                         onChange={setSpecialtyFilter}
                         style={{ width: 200 }}
                         allowClear
-                        options={[{ label: 'All Specialties', value: null }, ...doctorSpecialistOptions]}
+                        options={[{ label: 'All Specialties', value:   }, ...doctorSpecialistOptions]}
                     />
                     <Button
                         type="primary"
@@ -240,7 +240,7 @@ const Doctors = () => {
                 title={editingDoctor ? 'Edit Doctor' : 'Add Doctor'}
                 open={isModalVisible}
                 onCancel={() => setIsModalVisible(false)}
-                footer={null}
+                footer={ }
                 width={800}
             >
                 <Form

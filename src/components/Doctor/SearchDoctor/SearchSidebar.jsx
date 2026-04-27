@@ -58,7 +58,7 @@ const SearchSidebar = ({
 		searchTerm ||
 		sortByGender ||
 		specialist ||
-		(priceRange?.min != null && priceRange?.max != null) ||
+		(priceRange?.min !=   && priceRange?.max !=  ) ||
 		sortBy;
 
 	return (

@@ -35,7 +35,7 @@ const DoctorBooking = () => {
         cardExpiredYear: '',
         cvv: '',
     }
-    const {data:loggedInUser, role} = useAuthCheck();
+    const { data: loggedInUser, role } = useAuthCheck();
     const [current, setCurrent] = useState(0);
     const [selectedDate, setSelectedDate] = useState('');
     const [selectDay, setSelecDay] = useState('');
@@ -58,7 +58,7 @@ const DoctorBooking = () => {
         }
     }, [loggedInUser, role]);
 
-    const handleChange = (e) => { 
+    const handleChange = (e) => {
         const { name, value } = e.target;
         setSelectValue(prev => ({ ...prev, [name]: value }));
     }
@@ -66,12 +66,12 @@ const DoctorBooking = () => {
     useEffect(() => {
         const { firstName, lastName, email, phone, nameOnCard, cardNumber, expiredMonth, cardExpiredYear, cvv, reasonForVisit, paymentType } = selectValue;
         const isInputEmpty = !firstName || !lastName || !email || !phone || !reasonForVisit;
-        
+
         let isConfirmInputEmpty = !isCheck;
         if (paymentType === 'creditCard') {
             isConfirmInputEmpty = !nameOnCard || !cardNumber || !expiredMonth || !cardExpiredYear || !cvv || !isCheck;
         }
-        
+
         setIsDisable(isInputEmpty);
         setIsConfirmDisable(isConfirmInputEmpty);
     }, [selectValue, isCheck])
@@ -91,7 +91,7 @@ const DoctorBooking = () => {
     const next = () => { setCurrent(current + 1) };
     const prev = () => { setCurrent(current - 1) };
 
-    let dContent = null;
+    let dContent =  ;
     if (dIsLoading) dContent = <div>Loading ...</div>
     if (!dIsLoading && dIsError) dContent = <div>Something went Wrong!</div>
     if (!dIsLoading && !dIsError && time.length === 0) dContent = <Empty children="Doctor Is not Available" />
@@ -107,7 +107,7 @@ const DoctorBooking = () => {
         </>
 
     //What to render
-    let content = null;
+    let content =  ;
     if (!isLoading && isError) content = <div>Something Went Wrong!</div>
     if (!isLoading && !isError && data?.id === undefined) content = <Empty />
     if (!isLoading && !isError && data?.id) content =
@@ -145,7 +145,7 @@ const DoctorBooking = () => {
         },
         {
             title: 'Patient Information',
-            content: <PersonalInformation handleChange={handleChange} selectValue={selectValue} setPatientId={setPatientId}/>
+            content: <PersonalInformation handleChange={handleChange} selectValue={selectValue} setPatientId={setPatientId} />
         },
         {
             title: 'Payment',

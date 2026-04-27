@@ -30,7 +30,7 @@ const DashboardSidebar = () => {
     const { data: doctorForStatus } = useGetDoctorQuery(auth?.userId, {
         skip: role !== 'doctor' || !auth?.userId,
     });
-    const doctorProfile = role === 'doctor' ? getDoctorProfileProgress(doctorForStatus || data) : null;
+    const doctorProfile = role === 'doctor' ? getDoctorProfileProgress(doctorForStatus || data) :  ;
 
     const handleLogout = (e) => {
         e.preventDefault();
@@ -63,8 +63,8 @@ const DashboardSidebar = () => {
     return (
         <div className="dashboard-sidebar">
             <div className="dashboard-profile-header">
-                <img 
-                    src={data?.img || img} 
+                <img
+                    src={data?.img || img}
                     alt={`${data?.firstName} ${data?.lastName}`}
                     className="dashboard-profile-avatar"
                 />
@@ -89,8 +89,8 @@ const DashboardSidebar = () => {
                 <ul>
                     {menuItems.map((item, index) => (
                         <li key={index}>
-                            <NavLink 
-                                to={item.path} 
+                            <NavLink
+                                to={item.path}
                                 end={item.exact}
                                 className={({ isActive }) => isActive ? 'active' : ''}
                             >
@@ -99,9 +99,9 @@ const DashboardSidebar = () => {
                             </NavLink>
                         </li>
                     ))}
-                    
+
                     <div className="dashboard-nav-divider" />
-                    
+
                     <li>
                         <NavLink to="/dashboard/profile-setting">
                             <span className="icon"><FaUserCog /></span>

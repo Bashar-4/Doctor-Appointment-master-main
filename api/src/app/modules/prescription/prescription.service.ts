@@ -3,7 +3,7 @@ import ApiError from "../../../errors/apiError";
 import prisma from "../../../shared/prisma";
 import { Prescription } from "@prisma/client";
 
-const createPrescription = async (user: any, paylaod: any): Promise<{message: string}> => {
+const createPrescription = async (user: any, paylaod: any): Promise<{ message: string }> => {
     const { medicine, ...others } = paylaod;
     const { userId } = user;
     const isDoctor = await prisma.doctor.findUnique({
@@ -21,7 +21,7 @@ const createPrescription = async (user: any, paylaod: any): Promise<{message: st
     if (!isAppointment) { throw new ApiError(httpStatus.NOT_FOUND, 'Appopintment is not found !!') }
 
     await prisma.$transaction(async (tx) => {
-        const {status, patientType, ...rest} = others;
+        const { status, patientType, ...rest } = others;
         await tx.appointments.update({
             where: {
                 id: isAppointment.id
@@ -33,7 +33,7 @@ const createPrescription = async (user: any, paylaod: any): Promise<{message: st
                 prescriptionStatus: "issued"
             }
         })
-        
+
         const prescription = await tx.prescription.create({
             data: {
                 ...rest,
@@ -61,8 +61,8 @@ const createPrescription = async (user: any, paylaod: any): Promise<{message: st
     }
 }
 // Update Prescription and Appointment table 
-const updatePrescriptionAndAppointment = async (user: any, paylaod: any): Promise<{message: string}> => {
-    const {status, patientType,followUpdate,prescriptionId, ...others} = paylaod;
+const updatePrescriptionAndAppointment = async (user: any, paylaod: any): Promise<{ message: string }> => {
+    const { status, patientType, followUpdate, prescriptionId, ...others } = paylaod;
     const { userId } = user;
     const isDoctor = await prisma.doctor.findUnique({
         where: {
@@ -79,7 +79,7 @@ const updatePrescriptionAndAppointment = async (user: any, paylaod: any): Promis
     if (!isPrescribed) { throw new ApiError(httpStatus.NOT_FOUND, 'Prescription is not found !!') }
 
     await prisma.$transaction(async (tx) => {
-        
+
         await tx.appointments.update({
             where: {
                 id: isPrescribed.appointmentId
@@ -90,7 +90,7 @@ const updatePrescriptionAndAppointment = async (user: any, paylaod: any): Promis
                 patientType: patientType,
             }
         })
-        
+
         await tx.prescription.update({
             where: {
                 id: prescriptionId
@@ -106,7 +106,7 @@ const updatePrescriptionAndAppointment = async (user: any, paylaod: any): Promis
     }
 }
 
-const getAllPrescriptions = async (): Promise<Prescription[] | null> => {
+const getAllPrescriptions = async (): Promise<Prescription[] |  > => {
     const result = await prisma.prescription.findMany({
         include: {
             appointment: {
@@ -119,7 +119,7 @@ const getAllPrescriptions = async (): Promise<Prescription[] | null> => {
     return result;
 }
 
-const getPrescriptionById = async (id: string): Promise<Prescription | null> => {
+const getPrescriptionById = async (id: string): Promise<Prescription |  > => {
     const result = await prisma.prescription.findUnique({
         where: {
             id: id
@@ -165,7 +165,7 @@ const getPrescriptionById = async (id: string): Promise<Prescription | null> => 
     return result;
 }
 
-const getPatientPrescriptionById = async (user: any): Promise<Prescription[] | null> => {
+const getPatientPrescriptionById = async (user: any): Promise<Prescription[] |  > => {
     const { userId } = user;
     const isPatient = await prisma.patient.findUnique({
         where: {
@@ -200,7 +200,7 @@ const getPatientPrescriptionById = async (user: any): Promise<Prescription[] | n
     return result;
 }
 
-const getDoctorPrescriptionById = async (user: any): Promise<Prescription[] | null> => {
+const getDoctorPrescriptionById = async (user: any): Promise<Prescription[] |  > => {
     const { userId } = user;
     const isDoctor = await prisma.doctor.findUnique({
         where: {

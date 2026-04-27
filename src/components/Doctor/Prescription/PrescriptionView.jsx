@@ -11,7 +11,7 @@ import { FaPrint } from "react-icons/fa";
 import { useReactToPrint } from "react-to-print";
 
 const PrescriptionView = () => {
-    const printRef = useRef(null);
+    const printRef = useRef();
     const { id } = useParams();
     const { data, isLoading, isError } = useGetPrescriptionQuery(id);
 
@@ -53,7 +53,7 @@ const PrescriptionView = () => {
 
     ];
 
-    let content = null;
+    let content =  ;
     if (isLoading) content = <div>Loading ...</div>
     if (!isLoading && isError) content = <div>Something went Wrong!</div>
     if (!isLoading && !isError && !data) content = <Empty />
