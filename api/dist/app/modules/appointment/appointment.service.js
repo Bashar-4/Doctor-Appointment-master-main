@@ -1,22 +1,22 @@
 "use strict";
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function (o, m, k, k2) {
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     var desc = Object.getOwnPropertyDescriptor(m, k);
     if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-        desc = { enumerable: true, get: function () { return m[k]; } };
+      desc = { enumerable: true, get: function() { return m[k]; } };
     }
     Object.defineProperty(o, k2, desc);
-}) : (function (o, m, k, k2) {
+}) : (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     o[k2] = m[k];
 }));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function (o, v) {
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
     Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function (o, v) {
+}) : function(o, v) {
     o["default"] = v;
 });
 var __importStar = (this && this.__importStar) || (function () {
-    var ownKeys = function (o) {
+    var ownKeys = function(o) {
         ownKeys = Object.getOwnPropertyNames || function (o) {
             var ar = [];
             for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
@@ -27,7 +27,7 @@ var __importStar = (this && this.__importStar) || (function () {
     return function (mod) {
         if (mod && mod.__esModule) return mod;
         var result = {};
-        if (mod !=  ) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
         __setModuleDefault(result, mod);
         return result;
     };
@@ -55,6 +55,7 @@ const emailTransporter_1 = require("../../../helpers/emailTransporter");
 const path = __importStar(require("path"));
 const config_1 = __importDefault(require("../../../config"));
 const createAppointment = (payload) => __awaiter(void 0, void 0, void 0, function* () {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0;
     const { patientInfo, payment } = payload;
     if (patientInfo.patientId) {
         const isUserExist = yield prisma_1.default.patient.findUnique({
@@ -63,7 +64,7 @@ const createAppointment = (payload) => __awaiter(void 0, void 0, void 0, functio
             }
         });
         if (!isUserExist) {
-            patientInfo['patientId'] =  ;
+            patientInfo['patientId'] = null;
         }
     }
     const isDoctorExist = yield prisma_1.default.doctor.findUnique({
@@ -76,15 +77,15 @@ const createAppointment = (payload) => __awaiter(void 0, void 0, void 0, functio
     }
     patientInfo['paymentStatus'] = client_1.paymentStatus.paid;
     const result = yield prisma_1.default.$transaction((tx) => __awaiter(void 0, void 0, void 0, function* () {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u;
+        var _a, _b;
         const previousAppointment = yield tx.appointments.findFirst({
             orderBy: { createdAt: 'desc' },
             take: 1
         });
-        const appointmentLastNumber = ((_a = previousAppointment ===   || previousAppointment === void 0 ? void 0 : previousAppointment.trackingId) !==   && _a !== void 0 ? _a : '').slice(-3);
+        const appointmentLastNumber = ((_a = previousAppointment === null || previousAppointment === void 0 ? void 0 : previousAppointment.trackingId) !== null && _a !== void 0 ? _a : '').slice(-3);
         const lastDigit = (Number(appointmentLastNumber) + 1 || 0).toString().padStart(3, '0');
         // Trcking Id To be ==> First 3 Letter Of User  + current year + current month + current day + unique number (Matched Previous Appointment).
-        const first3DigitName = (_b = patientInfo ===   || patientInfo === void 0 ? void 0 : patientInfo.firstName) ===   || _b === void 0 ? void 0 : _b.slice(0, 3).toUpperCase();
+        const first3DigitName = (_b = patientInfo === null || patientInfo === void 0 ? void 0 : patientInfo.firstName) === null || _b === void 0 ? void 0 : _b.slice(0, 3).toUpperCase();
         const year = (0, moment_1.default)().year();
         const month = ((0, moment_1.default)().month() + 1).toString().padStart(2, '0');
         const day = ((0, moment_1.default)().dayOfYear()).toString().padStart(2, '0');
@@ -113,37 +114,37 @@ const createAppointment = (payload) => __awaiter(void 0, void 0, void 0, functio
                 }
             });
         }
-        const pathName = path.join(__dirname, '../../../../template/appointment.html');
-        const appointmentObj = {
-            created: (0, moment_1.default)(appointment.createdAt).format('LL'),
-            trackingId: appointment.trackingId,
-            patientType: appointment.patientType,
-            status: appointment.status,
-            paymentStatus: appointment.paymentStatus,
-            prescriptionStatus: appointment.prescriptionStatus,
-            scheduleDate: (0, moment_1.default)(appointment.scheduleDate).format('LL'),
-            scheduleTime: appointment.scheduleTime,
-            doctorImg: (_c = appointment ===   || appointment === void 0 ? void 0 : appointment.doctor) ===   || _c === void 0 ? void 0 : _c.img,
-            doctorFirstName: (_d = appointment ===   || appointment === void 0 ? void 0 : appointment.doctor) ===   || _d === void 0 ? void 0 : _d.firstName,
-            doctorLastName: (_e = appointment ===   || appointment === void 0 ? void 0 : appointment.doctor) ===   || _e === void 0 ? void 0 : _e.lastName,
-            specialization: (_f = appointment ===   || appointment === void 0 ? void 0 : appointment.doctor) ===   || _f === void 0 ? void 0 : _f.specialization,
-            designation: (_g = appointment ===   || appointment === void 0 ? void 0 : appointment.doctor) ===   || _g === void 0 ? void 0 : _g.designation,
-            college: (_h = appointment ===   || appointment === void 0 ? void 0 : appointment.doctor) ===   || _h === void 0 ? void 0 : _h.college,
-            patientImg: (_j = appointment ===   || appointment === void 0 ? void 0 : appointment.patient) ===   || _j === void 0 ? void 0 : _j.img,
-            patientfirstName: (_k = appointment ===   || appointment === void 0 ? void 0 : appointment.patient) ===   || _k === void 0 ? void 0 : _k.firstName,
-            patientLastName: (_l = appointment ===   || appointment === void 0 ? void 0 : appointment.patient) ===   || _l === void 0 ? void 0 : _l.lastName,
-            dateOfBirth: (0, moment_1.default)().diff((0, moment_1.default)((_m = appointment ===   || appointment === void 0 ? void 0 : appointment.patient) ===   || _m === void 0 ? void 0 : _m.dateOfBirth), 'years'),
-            bloodGroup: (_o = appointment ===   || appointment === void 0 ? void 0 : appointment.patient) ===   || _o === void 0 ? void 0 : _o.bloodGroup,
-            city: (_p = appointment ===   || appointment === void 0 ? void 0 : appointment.patient) ===   || _p === void 0 ? void 0 : _p.city,
-            state: (_q = appointment ===   || appointment === void 0 ? void 0 : appointment.patient) ===   || _q === void 0 ? void 0 : _q.state,
-            country: (_r = appointment ===   || appointment === void 0 ? void 0 : appointment.patient) ===   || _r === void 0 ? void 0 : _r.country
-        };
-        const replacementObj = appointmentObj;
-        const subject = `Appointment Confirm With Dr ${((_s = appointment ===   || appointment === void 0 ? void 0 : appointment.doctor) ===   || _s === void 0 ? void 0 : _s.firstName) + ' ' + ((_t = appointment ===   || appointment === void 0 ? void 0 : appointment.doctor) ===   || _t === void 0 ? void 0 : _t.lastName)} at ${appointment.scheduleDate} + ' ' + ${appointment.scheduleTime}`;
-        const toMail = `${appointment.email + ',' + ((_u = appointment.doctor) ===   || _u === void 0 ? void 0 : _u.email)}`;
-        (0, emailTransporter_1.EmailtTransporter)({ pathName, replacementObj, toMail, subject });
         return appointment;
     }));
+    const pathName = path.join(__dirname, '../../../../template/appointment.html');
+    const appointmentObj = {
+        created: (0, moment_1.default)(result.createdAt).format('LL'),
+        trackingId: result.trackingId,
+        patientType: result.patientType,
+        status: result.status,
+        paymentStatus: result.paymentStatus,
+        prescriptionStatus: result.prescriptionStatus,
+        scheduleDate: (0, moment_1.default)(result.scheduleDate).format('LL'),
+        scheduleTime: result.scheduleTime,
+        doctorImg: (_a = result === null || result === void 0 ? void 0 : result.doctor) === null || _a === void 0 ? void 0 : _a.img,
+        doctorFirstName: (_b = result === null || result === void 0 ? void 0 : result.doctor) === null || _b === void 0 ? void 0 : _b.firstName,
+        doctorLastName: (_c = result === null || result === void 0 ? void 0 : result.doctor) === null || _c === void 0 ? void 0 : _c.lastName,
+        specialization: (_d = result === null || result === void 0 ? void 0 : result.doctor) === null || _d === void 0 ? void 0 : _d.specialization,
+        designation: (_e = result === null || result === void 0 ? void 0 : result.doctor) === null || _e === void 0 ? void 0 : _e.designation,
+        college: (_f = result === null || result === void 0 ? void 0 : result.doctor) === null || _f === void 0 ? void 0 : _f.college,
+        patientImg: (_h = (_g = result === null || result === void 0 ? void 0 : result.patient) === null || _g === void 0 ? void 0 : _g.img) !== null && _h !== void 0 ? _h : '',
+        patientfirstName: (_k = (_j = result === null || result === void 0 ? void 0 : result.patient) === null || _j === void 0 ? void 0 : _j.firstName) !== null && _k !== void 0 ? _k : 'N/A',
+        patientLastName: (_m = (_l = result === null || result === void 0 ? void 0 : result.patient) === null || _l === void 0 ? void 0 : _l.lastName) !== null && _m !== void 0 ? _m : 'N/A',
+        dateOfBirth: ((_o = result === null || result === void 0 ? void 0 : result.patient) === null || _o === void 0 ? void 0 : _o.dateOfBirth) ? (0, moment_1.default)().diff((0, moment_1.default)((_p = result === null || result === void 0 ? void 0 : result.patient) === null || _p === void 0 ? void 0 : _p.dateOfBirth), 'years') : 'N/A',
+        bloodGroup: (_r = (_q = result === null || result === void 0 ? void 0 : result.patient) === null || _q === void 0 ? void 0 : _q.bloodGroup) !== null && _r !== void 0 ? _r : 'N/A',
+        city: (_t = (_s = result === null || result === void 0 ? void 0 : result.patient) === null || _s === void 0 ? void 0 : _s.city) !== null && _t !== void 0 ? _t : 'N/A',
+        state: (_v = (_u = result === null || result === void 0 ? void 0 : result.patient) === null || _u === void 0 ? void 0 : _u.state) !== null && _v !== void 0 ? _v : 'N/A',
+        country: (_x = (_w = result === null || result === void 0 ? void 0 : result.patient) === null || _w === void 0 ? void 0 : _w.country) !== null && _x !== void 0 ? _x : 'N/A'
+    };
+    const replacementObj = appointmentObj;
+    const subject = `Appointment Confirm With Dr ${((_y = result === null || result === void 0 ? void 0 : result.doctor) === null || _y === void 0 ? void 0 : _y.firstName) + ' ' + ((_z = result === null || result === void 0 ? void 0 : result.doctor) === null || _z === void 0 ? void 0 : _z.lastName)} at ${result.scheduleDate} ${result.scheduleTime}`;
+    const toMail = [result.email, (_0 = result.doctor) === null || _0 === void 0 ? void 0 : _0.email].filter(Boolean).join(',');
+    (0, emailTransporter_1.EmailtTransporter)({ pathName, replacementObj, toMail, subject }).catch(err => console.error(err));
     return result;
 });
 const createAppointmentByUnAuthenticateUser = (payload) => __awaiter(void 0, void 0, void 0, function* () {
@@ -155,7 +156,7 @@ const createAppointmentByUnAuthenticateUser = (payload) => __awaiter(void 0, voi
             }
         });
         if (!isUserExist) {
-            patientInfo['patientId'] =  ;
+            patientInfo['patientId'] = null;
         }
     }
     const result = yield prisma_1.default.$transaction((tx) => __awaiter(void 0, void 0, void 0, function* () {
@@ -164,7 +165,7 @@ const createAppointmentByUnAuthenticateUser = (payload) => __awaiter(void 0, voi
             orderBy: { createdAt: 'desc' },
             take: 1
         });
-        const appointmentLastNumber = ((_a = previousAppointment ===   || previousAppointment === void 0 ? void 0 : previousAppointment.trackingId) !==   && _a !== void 0 ? _a : '').slice(-3);
+        const appointmentLastNumber = ((_a = previousAppointment === null || previousAppointment === void 0 ? void 0 : previousAppointment.trackingId) !== null && _a !== void 0 ? _a : '').slice(-3);
         const lastDigit = (Number(appointmentLastNumber) + 1).toString().padStart(3, '0');
         // Trcking Id To be ==> UNU - 'Un Authenticate User  + current year + current month + current day + unique number (Matched Previous Appointment).
         const year = (0, moment_1.default)().year();
@@ -178,9 +179,13 @@ const createAppointmentByUnAuthenticateUser = (payload) => __awaiter(void 0, voi
         if (!doctorForFee) {
             throw new apiError_1.default(http_status_1.default.NOT_FOUND, 'Doctor Account is not found !!');
         }
-        const docFee = doctorForFee.price !=   ? Number(doctorForFee.price) : 60;
+        const docFee = doctorForFee.price != null ? Number(doctorForFee.price) : 60;
         const appointment = yield tx.appointments.create({
             data: patientInfo,
+            include: {
+                doctor: true,
+                patient: true
+            }
         });
         const { paymentMethod, paymentType } = payment;
         const vat = (15 / 100) * (docFee + 10);
@@ -197,27 +202,33 @@ const createAppointmentByUnAuthenticateUser = (payload) => __awaiter(void 0, voi
                 }
             });
         }
-        const appointmentObj = {
-            created: (0, moment_1.default)(appointment.createdAt).format('LL'),
-            trackingId: appointment.trackingId,
-            patientType: appointment.patientType,
-            status: appointment.status,
-            paymentStatus: appointment.paymentStatus,
-            prescriptionStatus: appointment.prescriptionStatus,
-            scheduleDate: (0, moment_1.default)(appointment.scheduleDate).format('LL'),
-            scheduleTime: appointment.scheduleTime,
-        };
-        const pathName = path.join(__dirname, '../../../../template/meeting.html');
-        const replacementObj = appointmentObj;
-        const subject = `Appointment Confirm at ${appointment.scheduleDate} ${appointment.scheduleTime}`;
-        const toMail = `${appointment.email}`;
-        (0, emailTransporter_1.EmailtTransporter)({ pathName, replacementObj, toMail, subject });
         return appointment;
     }));
+    const appointmentObj = {
+        created: (0, moment_1.default)(result.createdAt).format('LL'),
+        trackingId: result.trackingId,
+        patientType: result.patientType,
+        status: result.status,
+        paymentStatus: result.paymentStatus,
+        prescriptionStatus: result.prescriptionStatus,
+        scheduleDate: (0, moment_1.default)(result.scheduleDate).format('LL'),
+        scheduleTime: result.scheduleTime,
+    };
+    const pathName = path.join(__dirname, '../../../../template/meeting.html');
+    const replacementObj = appointmentObj;
+    const subject = `Appointment Confirm at ${result.scheduleDate} ${result.scheduleTime}`;
+    const toMail = `${result.email}`;
+    (0, emailTransporter_1.EmailtTransporter)({ pathName, replacementObj, toMail, subject }).catch(err => console.error(err));
     return result;
 });
 const getAllAppointments = () => __awaiter(void 0, void 0, void 0, function* () {
-    const result = yield prisma_1.default.appointments.findMany();
+    const result = yield prisma_1.default.appointments.findMany({
+        include: {
+            payment: true,
+            doctor: true,
+            patient: true
+        }
+    });
     return result;
 });
 const getAppointment = (id) => __awaiter(void 0, void 0, void 0, function* () {
@@ -244,9 +255,12 @@ const getAppointmentByTrackingId = (data) => __awaiter(void 0, void 0, void 0, f
                     firstName: true,
                     lastName: true,
                     designation: true,
+                    specialization: true,
                     college: true,
                     degree: true,
-                    img: true
+                    img: true,
+                    email: true,
+                    clinicAddress: true
                 },
             },
             patient: {
@@ -257,7 +271,8 @@ const getAppointmentByTrackingId = (data) => __awaiter(void 0, void 0, void 0, f
                     city: true,
                     country: true,
                     state: true,
-                    img: true
+                    img: true,
+                    email: true
                 }
             }
         }
@@ -276,7 +291,10 @@ const getPatientAppointmentById = (user) => __awaiter(void 0, void 0, void 0, fu
     }
     const result = yield prisma_1.default.appointments.findMany({
         where: {
-            patientId: userId
+            OR: [
+                { patientId: userId },
+                { email: isPatient.email }
+            ]
         },
         include: {
             doctor: true

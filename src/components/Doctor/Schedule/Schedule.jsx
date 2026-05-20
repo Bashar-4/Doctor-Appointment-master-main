@@ -240,7 +240,7 @@ const Schedule = () => {
                                     <label>Start Time</label>
                                     <TimePicker
                                         format="HH:mm"
-                                        value={item.startTime ? moment(item.startTime, 'HH:mm') :  }
+                                        value={item.startTime ? moment(item.startTime, 'HH:mm') : null}
                                         onChange={(time, timeString) => handleEditStartTime(item.id, timeString)}
                                         style={{ width: '100%' }}
                                         size="large"
@@ -250,7 +250,7 @@ const Schedule = () => {
                                     <label>End Time</label>
                                     <TimePicker
                                         format="HH:mm"
-                                        value={item.endTime ? moment(item.endTime, 'HH:mm') :  }
+                                        value={item.endTime ? moment(item.endTime, 'HH:mm') : null}
                                         onChange={(time, timeString) => handleEditEndTime(item.id, timeString)}
                                         style={{ width: '100%' }}
                                         size="large"
@@ -292,7 +292,7 @@ const Schedule = () => {
                                     <label>Start Time</label>
                                     <TimePicker
                                         format="HH:mm"
-                                        value={item.startTime ? moment(item.startTime, 'HH:mm') :  }
+                                        value={item.startTime ? moment(item.startTime, 'HH:mm') : null}
                                         onChange={(time, timeString) => handleAddStartTime(item.id, timeString)}
                                         style={{ width: '100%' }}
                                         size="large"
@@ -302,7 +302,7 @@ const Schedule = () => {
                                     <label>End Time</label>
                                     <TimePicker
                                         format="HH:mm"
-                                        value={item.endTime ? moment(item.endTime, 'HH:mm') :  }
+                                        value={item.endTime ? moment(item.endTime, 'HH:mm') : null}
                                         onChange={(time, timeString) => handleAddEndTime(item.id, timeString)}
                                         style={{ width: '100%' }}
                                         size="large"

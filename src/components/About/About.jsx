@@ -45,7 +45,7 @@ const About = () => {
 		}
 	];
 
-	let doctorContent =  ;
+	let doctorContent = null;
 	if (doctorIsLoading && (!apiDoctors || apiDoctors.length === 0)) {
 		doctorContent = (
 			<div className="text-center py-5">

@@ -15,7 +15,7 @@ const BlogDetails = () => {
     const { id } = useParams();
     const { data, isLoading, isError } = useGetSingleBlogQuery(id);
 
-    let content =  ;
+    let content = null;
     if (!isLoading && isError) content = <div>{message.error('Something went Wrong!')}</div>
     if (!isLoading && !isError && data?.id === undefined) content = <Empty />
     if (!isLoading && !isError && data?.id) content =

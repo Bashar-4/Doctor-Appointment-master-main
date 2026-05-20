@@ -17,7 +17,7 @@ const Blog = () => {
 		}
 	}, [isLoading, isError]);
 
-	let content =  ;
+	let content = null;
 	if (isLoading) {
 		content = (
 			<>

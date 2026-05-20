@@ -29,7 +29,7 @@ const DoctorProfile = () => {
 		{ key: '4', label: 'Availability', children: <Availibility /> },
 	];
 
-	let content =  ;
+	let content = null;
 	if (isLoading) {
 		content = (
 			<div className="profile-loading">

@@ -20,7 +20,7 @@ exports.default = {
     jwt: {
         secret: process.env.JWT_SCRET,
         JWT_EXPIRES_IN: process.env.JWT_EXPIRED_IN,
-        refresh_secret: (_a = process.env.JWT_REFRESH_SECRET) !==   && _a !== void 0 ? _a : process.env.JWT_REFRESH_SCRET,
+        refresh_secret: (_a = process.env.JWT_REFRESH_SECRET) !== null && _a !== void 0 ? _a : process.env.JWT_REFRESH_SCRET,
     },
     cloudinary: {
         name: process.env.CLOUND_NAME,

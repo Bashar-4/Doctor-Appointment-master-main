@@ -22,7 +22,7 @@ const categories = [
 const BlogAside = ({ setSearchTerm }) => {
     const { data, isError, isLoading } = useGetAllBlogsQuery({ limit: 4 });
     const blogData = data?.blogs
-    let content =  ;
+    let content = null;
     if (!isLoading && isError) content = <div>{message.error('Something went Wrong!')}</div>
     if (!isLoading && !isError && blogData?.length === 0) content = <Empty />
     if (!isLoading && !isError && blogData?.length > 0) content =

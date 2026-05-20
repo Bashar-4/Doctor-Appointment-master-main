@@ -12,7 +12,7 @@ import 'swiper/css/autoplay';
 
 const Testimonial = () => {
 	const { data, isLoading, isError } = useGetAllReviewsQuery({});
-	let content =  ;
+	let content = null;
 
 	if (isLoading) {
 		content = (

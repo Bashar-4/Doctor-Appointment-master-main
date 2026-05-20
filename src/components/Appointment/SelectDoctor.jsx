@@ -79,8 +79,8 @@ const SelectDoctor = ({ selectedDoctor, onSelect }) => {
         />
         <Select
           placeholder="Filter by specialty"
-          options={[{ label: 'All specialties', value:   }, ...doctorSpecialistOptions]}
-          value={specialtyFilter ??  }
+          options={[{ label: 'All specialties', value: undefined }, ...doctorSpecialistOptions]}
+          value={specialtyFilter ?? undefined}
           onChange={handleSpecialtyChange}
           allowClear
           className="select-doctor-filter"

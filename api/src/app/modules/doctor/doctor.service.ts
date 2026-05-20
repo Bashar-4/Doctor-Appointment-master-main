@@ -132,7 +132,7 @@ const getAllDoctors = async (filters: IDoctorFilters, options: IOption): Promise
     }
 }
 
-const getDoctor = async (id: string): Promise<Doctor |  > => {
+const getDoctor = async (id: string): Promise<Doctor | null> => {
     const result = await prisma.doctor.findUnique({
         where: {
             id: id

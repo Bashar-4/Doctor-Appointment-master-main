@@ -15,7 +15,7 @@ const ProfileSetting = () => {
     const { role, data } = useAuthCheck();
     const [form] = Form.useForm();
     const [imageFile, setImageFile] = useState();
-    const [imagePreview, setImagePreview] = useState(data?.img ||  );
+    const [imagePreview, setImagePreview] = useState(data?.img || '');
     const [isImageModalVisible, setIsImageModalVisible] = useState(false);
     const [selectedServices, setSelectedServices] = useState([]);
 
@@ -32,7 +32,7 @@ const ProfileSetting = () => {
                 email: data.email,
                 phone: data.phone,
                 gender: data.gender,
-                dob: data.dob ? moment(data.dob) :  ,
+                dob: data.dob ? moment(data.dob) : null,
                 address: data.address,
                 city: data.city,
                 state: data.state,

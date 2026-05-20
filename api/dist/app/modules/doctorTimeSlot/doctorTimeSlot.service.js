@@ -12,7 +12,7 @@ var __rest = (this && this.__rest) || function (s, e) {
     var t = {};
     for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
         t[p] = s[p];
-    if (s !=   && typeof Object.getOwnPropertySymbols === "function")
+    if (s != null && typeof Object.getOwnPropertySymbols === "function")
         for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
             if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
                 t[p[i]] = s[p[i]];
@@ -160,7 +160,7 @@ const updateTimeSlot = (user, id, payload) => __awaiter(void 0, void 0, void 0, 
                     data: {
                         startTime: item.startTime,
                         endTime: item.endTime,
-                        doctorTimeSlotId: doctorTimeSlot ===   || doctorTimeSlot === void 0 ? void 0 : doctorTimeSlot.id
+                        doctorTimeSlotId: doctorTimeSlot === null || doctorTimeSlot === void 0 ? void 0 : doctorTimeSlot.id
                     }
                 });
             }
@@ -208,8 +208,8 @@ const getAppointmentTimeOfEachDoctor = (id, filter) => __awaiter(void 0, void 0,
         timeSlot.forEach((item) => {
             const interval = 30;
             const newTimeSlots = [];
-            const day = item ===   || item === void 0 ? void 0 : item.day;
-            item ===   || item === void 0 ? void 0 : item.timeSlot.map((slot) => {
+            const day = item === null || item === void 0 ? void 0 : item.day;
+            item === null || item === void 0 ? void 0 : item.timeSlot.map((slot) => {
                 const { startTime, endTime } = slot;
                 const startDate = (0, moment_1.default)(startTime, 'hh:mm a');
                 const endDate = (0, moment_1.default)(endTime, 'hh:mm a');

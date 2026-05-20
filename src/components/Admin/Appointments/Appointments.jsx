@@ -40,7 +40,7 @@ const AdminAppointments = () => {
     }, [appointments, dateRange]);
 
     const statusOptions = [
-        { label: 'All Status', value:   },
+        { label: 'All Status', value: undefined },
         { label: 'Pending', value: 'pending' },
         { label: 'Scheduled', value: 'scheduled' },
         { label: 'Confirmed', value: 'confirmed' },

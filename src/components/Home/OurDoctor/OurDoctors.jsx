@@ -25,7 +25,7 @@ const OurDoctors = () => {
 	// Use API doctors if available, otherwise use our static list for rebranding
 	const doctors = (apiDoctors && apiDoctors.length > 0) ? apiDoctors : doctorsList;
 
-	let content =  ;
+	let content = null;
 	if (isLoading && (!apiDoctors || apiDoctors.length === 0)) {
 		content = (
 			<>

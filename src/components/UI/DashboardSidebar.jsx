@@ -30,7 +30,7 @@ const DashboardSidebar = () => {
     const { data: doctorForStatus } = useGetDoctorQuery(auth?.userId, {
         skip: role !== 'doctor' || !auth?.userId,
     });
-    const doctorProfile = role === 'doctor' ? getDoctorProfileProgress(doctorForStatus || data) :  ;
+    const doctorProfile = role === 'doctor' ? getDoctorProfileProgress(doctorForStatus || data) : null;
 
     const handleLogout = (e) => {
         e.preventDefault();

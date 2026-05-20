@@ -12,7 +12,7 @@ var __rest = (this && this.__rest) || function (s, e) {
     var t = {};
     for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
         t[p] = s[p];
-    if (s !=   && typeof Object.getOwnPropertySymbols === "function")
+    if (s != null && typeof Object.getOwnPropertySymbols === "function")
         for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
             if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
                 t[p[i]] = s[p[i]];
@@ -28,7 +28,7 @@ const http_status_1 = __importDefault(require("http-status"));
 const apiError_1 = __importDefault(require("../../../errors/apiError"));
 const prisma_1 = __importDefault(require("../../../shared/prisma"));
 const client_1 = require("@prisma/client");
-const bcrypt_1 = __importDefault(require("bcrypt"));
+const bcryptjs_1 = __importDefault(require("bcryptjs"));
 const create = (payload) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const data = yield prisma_1.default.$transaction((tx) => __awaiter(void 0, void 0, void 0, function* () {
@@ -46,7 +46,7 @@ const create = (payload) => __awaiter(void 0, void 0, void 0, function* () {
                     const auth = yield tx.auth.create({
                         data: {
                             email: patient.email,
-                            password: password && (yield bcrypt_1.default.hashSync(password, 12)),
+                            password: password && (yield bcryptjs_1.default.hashSync(password, 12)),
                             role: client_1.UserRole.patient,
                             userId: patient.id
                         },
@@ -58,6 +58,16 @@ const create = (payload) => __awaiter(void 0, void 0, void 0, function* () {
                 }
             }
         }));
+        // Send verification email
+        try {
+            if (data === null || data === void 0 ? void 0 : data.patient) {
+                const { sendVerificationEmail } = require('./patientVerification.helper');
+                sendVerificationEmail(data.patient).catch((err) => console.error("Failed to send verification email asynchronously:", err));
+            }
+        }
+        catch (error) {
+            console.error("Failed to invoke verification email logic:", error);
+        }
         return data;
     }
     catch (error) {

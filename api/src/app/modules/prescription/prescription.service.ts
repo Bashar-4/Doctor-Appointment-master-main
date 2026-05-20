@@ -106,7 +106,7 @@ const updatePrescriptionAndAppointment = async (user: any, paylaod: any): Promis
     }
 }
 
-const getAllPrescriptions = async (): Promise<Prescription[] |  > => {
+const getAllPrescriptions = async (): Promise<Prescription[] | null> => {
     const result = await prisma.prescription.findMany({
         include: {
             appointment: {
@@ -119,7 +119,7 @@ const getAllPrescriptions = async (): Promise<Prescription[] |  > => {
     return result;
 }
 
-const getPrescriptionById = async (id: string): Promise<Prescription |  > => {
+const getPrescriptionById = async (id: string): Promise<Prescription | null> => {
     const result = await prisma.prescription.findUnique({
         where: {
             id: id
@@ -165,7 +165,7 @@ const getPrescriptionById = async (id: string): Promise<Prescription |  > => {
     return result;
 }
 
-const getPatientPrescriptionById = async (user: any): Promise<Prescription[] |  > => {
+const getPatientPrescriptionById = async (user: any): Promise<Prescription[] | null> => {
     const { userId } = user;
     const isPatient = await prisma.patient.findUnique({
         where: {
@@ -200,7 +200,7 @@ const getPatientPrescriptionById = async (user: any): Promise<Prescription[] |  
     return result;
 }
 
-const getDoctorPrescriptionById = async (user: any): Promise<Prescription[] |  > => {
+const getDoctorPrescriptionById = async (user: any): Promise<Prescription[] | null> => {
     const { userId } = user;
     const isDoctor = await prisma.doctor.findUnique({
         where: {

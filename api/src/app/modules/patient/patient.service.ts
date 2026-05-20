@@ -11,12 +11,12 @@ const createPatient = async (payload: any): Promise<any> => {
     return result;
 }
 
-const getAllPatients = async (): Promise<Patient[] |  > => {
+const getAllPatients = async (): Promise<Patient[] | null> => {
     const result = await prisma.patient.findMany();
     return result;
 }
 
-const getPatient = async (id: string): Promise<Patient |  > => {
+const getPatient = async (id: string): Promise<Patient | null> => {
     const result = await prisma.patient.findUnique({
         where: {
             id: id
@@ -42,7 +42,7 @@ const deletePatient = async (id: string): Promise<any> => {
 }
 
 // : Promise<Patient>
-const updatePatient = async (req: Request): Promise<Patient |  > => {
+const updatePatient = async (req: Request): Promise<Patient | null> => {
     const file = req.file as IUpload;
     const id = req.params.id as string;
     const user = JSON.parse(req.body.data)

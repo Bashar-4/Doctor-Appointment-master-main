@@ -33,12 +33,12 @@ const BookingSuccess = () => {
 	const doctor = data?.doctor;
 	const doctorName = doctor
 		? `Dr. ${[doctor.firstName, doctor.lastName].filter(Boolean).join(' ')}`
-		:  ;
+		: null;
 	const locationLine = [doctor?.clinicName, doctor?.clinicAddress, doctor?.city, doctor?.country].filter(Boolean).join(' · ');
 	const whenText =
 		data?.scheduleDate && data?.scheduleTime
 			? `${moment(data.scheduleDate).format('dddd, MMMM D, YYYY')} · ${data.scheduleTime}`
-			:  ;
+			: null;
 
 	useEffect(() => {
 		if (!id) return undefined;

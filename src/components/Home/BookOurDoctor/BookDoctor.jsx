@@ -33,7 +33,7 @@ const BookDoctor = () => {
 		}
 	}, [isSuccess, fIsError, error?.data?.message]);
 
-	let content =  ;
+	let content = null;
 	if (isLoading) {
 		content = (
 			<>
@@ -73,7 +73,7 @@ const BookDoctor = () => {
 						className={`book-doctor-card${isFeatured ? ' book-doctor-card--featured' : ''}${selectedId === item.id ? ' book-doctor-card--selected' : ''}`}
 						onClick={(e) => {
 							if (!e.target.closest('a, button')) {
-								setSelectedId(prev => prev === item.id ?   : item.id);
+								setSelectedId(prev => prev === item.id ? null : item.id);
 							}
 						}}
 					>

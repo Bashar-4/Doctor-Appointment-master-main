@@ -10,7 +10,7 @@ const Profile = () => {
     const { data: user } = useAuthCheck();
     const [form] = Form.useForm();
     const [passwordForm] = Form.useForm();
-    const [imagePreview, setImagePreview] = useState(user?.img ||  );
+    const [imagePreview, setImagePreview] = useState(user?.img || '');
     const [imageFile, setImageFile] = useState();
     const [isImageModalVisible, setIsImageModalVisible] = useState(false);
     const [loading, setLoading] = useState(false);

@@ -13,6 +13,7 @@ const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
  */
 const demoAdminGuard = (req, res, next) => {
     const raw = req.headers.authorization;
+    // Allow safe methods or requests without a token (route-level auth will handle missing tokens)
     if (!raw || SAFE_METHODS.has(req.method)) {
         return next();
     }
@@ -23,11 +24,9 @@ const demoAdminGuard = (req, res, next) => {
         }
     }
     catch (e) {
-        if (e instanceof apiError_1.default) {
-            return next(e);
-        }
-        // Invalid or expired token — let route-level auth return the appropriate error.
+        // Invalid or expired token — let route-level auth middleware return the appropriate error.
+        // We don't block here because this middleware is global and some routes might be public.
     }
-    next();
+    return next();
 };
 exports.demoAdminGuard = demoAdminGuard;

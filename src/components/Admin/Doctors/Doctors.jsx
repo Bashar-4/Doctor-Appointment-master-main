@@ -60,7 +60,7 @@ const Doctors = () => {
             const formData = new FormData();
 
             Object.keys(values).forEach(key => {
-                if (values[key] !== undefined && values[key] !==  ) {
+                if (values[key] !== undefined && values[key] !== null) {
                     formData.append(key, values[key]);
                 }
             });
@@ -205,7 +205,7 @@ const Doctors = () => {
                         onChange={setSpecialtyFilter}
                         style={{ width: 200 }}
                         allowClear
-                        options={[{ label: 'All Specialties', value:   }, ...doctorSpecialistOptions]}
+                        options={[{ label: 'All Specialties', value: undefined }, ...doctorSpecialistOptions]}
                     />
                     <Button
                         type="primary"
@@ -240,7 +240,7 @@ const Doctors = () => {
                 title={editingDoctor ? 'Edit Doctor' : 'Add Doctor'}
                 open={isModalVisible}
                 onCancel={() => setIsModalVisible(false)}
-                footer={ }
+                footer={null}
                 width={800}
             >
                 <Form

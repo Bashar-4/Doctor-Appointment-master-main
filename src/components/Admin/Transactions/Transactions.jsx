@@ -199,7 +199,7 @@ const Transactions = () => {
                         style={{ width: 150 }}
                         allowClear
                         options={[
-                            { label: 'All Status', value:   },
+                            { label: 'All Status', value: undefined },
                             { label: 'Paid', value: 'paid' },
                             { label: 'Unpaid', value: 'unpaid' },
                         ]}

@@ -123,7 +123,7 @@ const Specialites = () => {
                 title={editingSpecialty ? 'Edit Specialty' : 'Add Specialty'}
                 open={isModalVisible}
                 onCancel={() => setIsModalVisible(false)}
-                footer={ }
+                footer={null}
             >
                 <Form
                     form={form}

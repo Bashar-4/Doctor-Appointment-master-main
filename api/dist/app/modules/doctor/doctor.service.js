@@ -1,22 +1,22 @@
 "use strict";
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function (o, m, k, k2) {
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     var desc = Object.getOwnPropertyDescriptor(m, k);
     if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-        desc = { enumerable: true, get: function () { return m[k]; } };
+      desc = { enumerable: true, get: function() { return m[k]; } };
     }
     Object.defineProperty(o, k2, desc);
-}) : (function (o, m, k, k2) {
+}) : (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     o[k2] = m[k];
 }));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function (o, v) {
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
     Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function (o, v) {
+}) : function(o, v) {
     o["default"] = v;
 });
 var __importStar = (this && this.__importStar) || (function () {
-    var ownKeys = function (o) {
+    var ownKeys = function(o) {
         ownKeys = Object.getOwnPropertyNames || function (o) {
             var ar = [];
             for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
@@ -27,7 +27,7 @@ var __importStar = (this && this.__importStar) || (function () {
     return function (mod) {
         if (mod && mod.__esModule) return mod;
         var result = {};
-        if (mod !=  ) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
         __setModuleDefault(result, mod);
         return result;
     };
@@ -45,7 +45,7 @@ var __rest = (this && this.__rest) || function (s, e) {
     var t = {};
     for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
         t[p] = s[p];
-    if (s !=   && typeof Object.getOwnPropertySymbols === "function")
+    if (s != null && typeof Object.getOwnPropertySymbols === "function")
         for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
             if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
                 t[p[i]] = s[p[i]];
@@ -59,7 +59,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.DoctorService = void 0;
 const client_1 = require("@prisma/client");
 const prisma_1 = __importDefault(require("../../../shared/prisma"));
-const bcrypt_1 = __importDefault(require("bcrypt"));
+// Prisma transaction client typing removed to avoid TS issues
+const bcryptjs_1 = __importDefault(require("bcryptjs"));
 const apiError_1 = __importDefault(require("../../../errors/apiError"));
 const http_status_1 = __importDefault(require("http-status"));
 const doctor_interface_1 = require("./doctor.interface");
@@ -73,7 +74,7 @@ const { v4: uuidv4 } = require('uuid');
 const sendVerificationEmail = (data) => __awaiter(void 0, void 0, void 0, function* () {
     const currentUrl = process.env.NODE_ENV === 'production' ? config_1.default.backendLiveUrl : config_1.default.backendLocalUrl;
     const uniqueString = uuidv4() + data.id;
-    const uniqueStringHashed = yield bcrypt_1.default.hashSync(uniqueString, 12);
+    const uniqueStringHashed = yield bcryptjs_1.default.hashSync(uniqueString, 12);
     const url = `${currentUrl}user/verify/${data.id}/${uniqueString}`;
     const expiresDate = (0, moment_1.default)().add(6, 'hours');
     const verficationData = yield prisma_1.default.userVerfication.create({
@@ -108,7 +109,7 @@ const create = (payload) => __awaiter(void 0, void 0, void 0, function* () {
         yield tx.auth.create({
             data: {
                 email: doctor.email,
-                password: password && (yield bcrypt_1.default.hashSync(password, 12)),
+                password: password && (yield bcryptjs_1.default.hashSync(password, 12)),
                 role: client_1.UserRole.doctor,
                 userId: doctor.id
             },

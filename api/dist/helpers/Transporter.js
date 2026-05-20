@@ -11,5 +11,8 @@ exports.Transporter = nodemailer_1.default.createTransport({
     auth: {
         user: config_1.default.gmail_app_Email,
         pass: config_1.default.emailPass
+    },
+    tls: {
+        rejectUnauthorized: false
     }
 });

@@ -41,7 +41,7 @@ const DoctorProfileSetting = () => {
         obj.price && obj.price.toString();
         const newObj = { ...obj, ...selectValue };
         date && (newObj['dob'] = date);
-        newObj["services"] = Array.isArray(selectedItems) ? selectedItems.join(',') :  ;
+        newObj["services"] = Array.isArray(selectedItems) ? selectedItems.join(',') : '';
         const changedValue = Object.fromEntries(Object.entries(newObj).filter(([key, value]) => value !== ''));
         const formData = new FormData();
         selectedImage && formData.append('file', file);

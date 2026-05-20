@@ -179,7 +179,7 @@ const MyPatients = () => {
                 title="Patient Details"
                 open={isModalVisible}
                 onCancel={() => setIsModalVisible(false)}
-                footer={ }
+                footer={null}
                 width={600}
                 className="patient-details-modal"
             >

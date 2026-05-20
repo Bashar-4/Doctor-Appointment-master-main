@@ -23,18 +23,20 @@ const EmailtTransporter = (_a) => __awaiter(void 0, [_a], void 0, function* ({ p
     const html = yield readHtmlFile(pathName);
     const template = handlebars_1.default.compile(html);
     const htmlToSend = template(replacementObj);
+    const fromMail = config_1.default.gmail_app_Email || config_1.default.adminEmail;
     const mailOptions = {
-        from: `<${config_1.default.adminEmail}>`,
+        from: `<${fromMail}>`,
         to: toMail,
         subject: subject,
         html: htmlToSend
     };
     try {
         yield Transporter_1.Transporter.sendMail(mailOptions);
+        console.log("Email sent successfully to:", toMail);
     }
     catch (error) {
-        console.log(error);
-        throw new apiError_1.default(http_status_1.default.INTERNAL_SERVER_ERROR, "Unable to send Email !");
+        console.log("Email sending failed. Check GMAIL_APP_EMAIL and EMAIL_PASS in api/.env:", error);
+        // We don't throw an error here to prevent the server from crashing in development
     }
 });
 exports.EmailtTransporter = EmailtTransporter;

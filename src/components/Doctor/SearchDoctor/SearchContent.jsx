@@ -11,8 +11,8 @@ const SearchContent = ({ data, compact }) => {
 	const designation = data?.designation || 'Medical Professional';
 	const specialization = data?.specialization || 'General';
 	const address = [data?.address, data?.country].filter(Boolean).join(', ') || '—';
-	const clinicAddress = data?.clinicAddress ? truncate(data.clinicAddress, 36) :  ;
-	const price = data?.price !=   ? `$${Number(data.price)}` : '$60';
+	const clinicAddress = data?.clinicAddress ? truncate(data.clinicAddress, 36) : null;
+	const price = data?.price != null ? `$${Number(data.price)}` : '$60';
 	const rating = 5;
 	const reviewCount = 27;
 

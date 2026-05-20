@@ -1,6 +1,7 @@
 "use strict";
 // import mongoose from 'mongoose';
 // import { IGenericErrorMessage } from '../interfaces/error';
+Object.defineProperty(exports, "__esModule", { value: true });
 // const handleCastError = (error: mongoose.Error.CastError) => {
 //   const errors: IGenericErrorMessage[] = [
 //     {

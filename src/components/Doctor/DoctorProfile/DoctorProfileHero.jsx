@@ -9,7 +9,7 @@ const DoctorProfileHero = ({ data }) => {
 	const designation = data.designation || 'Medical Professional';
 	const specialization = data.specialization || 'General';
 	const address = [data.address, data.country].filter(Boolean).join(', ') || data.clinicAddress || '—';
-	const price = data.price !=   ? `$${Number(data.price)}` : '—';
+	const price = data.price != null ? `$${Number(data.price)}` : '—';
 	const experience = '15+ years';
 	const patients = '2,500+';
 	const rating = 5.0;

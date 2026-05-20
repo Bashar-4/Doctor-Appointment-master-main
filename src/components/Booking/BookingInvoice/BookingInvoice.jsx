@@ -21,7 +21,7 @@ const BookingInvoice = () => {
         documentTitle: () => 'Booking-invoice',
     });
 
-    let content =  ;
+    let content = null;
     if (isLoading) content = <div>Loading ...</div>
     if (!isLoading && isError) content = <div>Something went Wrong!</div>
     if (!isLoading && !isError && !data) content = <Empty />

@@ -114,7 +114,7 @@ const TrackAppointment = () => {
 		runTrack(id);
 	};
 
-	let content =  ;
+	let content = null;
 	if (!isLoading && !isError && data?.id) {
 		content = <TrackDetailPage data={data} setShowInfo={handleBackToSearch} />;
 	}

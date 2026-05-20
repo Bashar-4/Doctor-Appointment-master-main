@@ -2,6 +2,7 @@
 // import mongoose from 'mongoose';
 // import { IGenericErrorMessage } from '../interfaces/error';
 // import { IGenericErrorResponse } from '../interfaces/common';
+Object.defineProperty(exports, "__esModule", { value: true });
 // const handleValidationError = (
 //   error: mongoose.Error.ValidationError
 // ): IGenericErrorResponse => {

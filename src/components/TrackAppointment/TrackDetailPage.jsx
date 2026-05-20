@@ -11,7 +11,7 @@ import { clickToCopyClipBoard } from '../../utils/copyClipBoard';
 import { Link } from 'react-router-dom';
 
 function joinParts(parts) {
-	return parts.filter((p) => p !=   && String(p).trim() !== '').join(', ');
+	return parts.filter((p) => p != null && String(p).trim() !== '').join(', ');
 }
 
 const statusTagColor = (status) => {
@@ -86,7 +86,7 @@ const TrackDetailPage = ({ data, setShowInfo }) => {
 							<div>
 								<div className="track-detail-person__role">Patient</div>
 								<div className="track-detail-person__name">{patientName}</div>
-								{patientAddr ? <p className="track-detail-person__meta">{patientAddr}</p> :  }
+								{patientAddr ? <p className="track-detail-person__meta">{patientAddr}</p> : null}
 								{(data?.email || data?.patient?.email) && (
 									<p className="track-detail-person__meta mb-0">{data?.patient?.email || data?.email}</p>
 								)}
@@ -98,7 +98,7 @@ const TrackDetailPage = ({ data, setShowInfo }) => {
 							<div>
 								<div className="track-detail-person__role">Clinician</div>
 								<div className="track-detail-person__name">{doctorName}</div>
-								{doctorMeta ? <p className="track-detail-person__meta">{doctorMeta}</p> :  }
+								{doctorMeta ? <p className="track-detail-person__meta">{doctorMeta}</p> : null}
 								{data?.doctor?.clinicAddress && (
 									<p className="track-detail-person__meta mb-0">{data.doctor.clinicAddress}</p>
 								)}

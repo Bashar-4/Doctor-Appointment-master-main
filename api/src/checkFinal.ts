@@ -26,7 +26,7 @@ async function main() {
     orderBy: { createdAt: 'desc' },
     select: { trackingId: true, firstName: true, lastName: true, status: true }
   });
-  console.log('Recent Appointments:', JSON.stringify(recentAppointments,  , 2));
+  console.log('Recent Appointments:', JSON.stringify(recentAppointments, null, 2));
 }
 
 main().finally(() => prisma.$disconnect());

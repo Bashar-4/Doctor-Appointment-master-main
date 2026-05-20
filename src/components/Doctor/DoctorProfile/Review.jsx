@@ -24,11 +24,11 @@ const Review = ({ doctorId }) => {
 			message.error('Please write your review');
 			return;
 		}
-		if (value ===  ) {
+		if (value == null) {
 			message.error('Please select a rating');
 			return;
 		}
-		if (recommend ===  ) {
+		if (recommend == null) {
 			message.error('Please select if you recommend this doctor');
 			return;
 		}
@@ -54,7 +54,7 @@ const Review = ({ doctorId }) => {
 		}
 	}, [createIsLoading, createIsError, createError, createIsSuccess, reset]);
 
-	let content =  ;
+	let content = null;
 	if (isLoading) {
 		content = (
 			<div className="reviews-loading">
@@ -174,7 +174,7 @@ const Review = ({ doctorId }) => {
 							size="large"
 							block
 							loading={createIsLoading}
-							disabled={!value || recommend ===  }
+							disabled={!value || recommend == null}
 							className="review-form__submit"
 						>
 							Submit Review

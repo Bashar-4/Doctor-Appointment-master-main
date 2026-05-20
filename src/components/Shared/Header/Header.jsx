@@ -87,7 +87,7 @@ const Header = () => {
         <div className="nav-popover">
             <div className="nav-popover-body">
                 <h5 className="nav-popover-name text-capitalize mb-1">{displayName}</h5>
-                {emailLine ? <p className="nav-popover-email my-0 small text-muted">{emailLine}</p> :  }
+                {emailLine ? <p className="nav-popover-email my-0 small text-muted">{emailLine}</p> : null}
                 <Link to={dashboardPath} className="nav-popover-dashboard-link d-inline-block mt-2">
                     {dashboardLabel}
                 </Link>

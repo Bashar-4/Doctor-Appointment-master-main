@@ -286,7 +286,7 @@ const Appointments = () => {
                         style={{ width: 180 }}
                         allowClear
                         options={[
-                            { label: 'All Status', value:   },
+                            { label: 'All Status', value: undefined },
                             { label: 'Pending', value: 'pending' },
                             { label: 'Scheduled', value: 'scheduled' },
                             { label: 'Completed', value: 'Completed' },

@@ -91,7 +91,7 @@ const getAllBlogs = async (filters: IBlogFilters, options: IOption): Promise<IGe
     }
 }
 
-const getBlog = async (id: string): Promise<Blogs |  > => {
+const getBlog = async (id: string): Promise<Blogs | null> => {
     const result = await prisma.blogs.findUnique({
         where: { id },
         include: {
@@ -107,14 +107,14 @@ const getBlog = async (id: string): Promise<Blogs |  > => {
     return result;
 }
 
-const deleteBlog = async (id: string): Promise<Blogs |  > => {
+const deleteBlog = async (id: string): Promise<Blogs | null> => {
     const result = await prisma.blogs.delete({
         where: { id }
     });
     return result;
 }
 
-const updateBlog = async (req: Request): Promise<Blogs |  > => {
+const updateBlog = async (req: Request): Promise<Blogs | null> => {
     const file = req.file as IUpload;
     const id = req.params.id as string;
     const blogData = JSON.parse(req.body.data);

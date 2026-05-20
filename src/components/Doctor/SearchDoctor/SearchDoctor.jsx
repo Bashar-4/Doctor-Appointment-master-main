@@ -31,7 +31,7 @@ const SearchDoctor = () => {
 	const priceDebounced = useDebounced({ searchQuery: priceRange, delay: 600 });
 	const debouncedSearch = useDebounced({ searchQuery: searchTerm, delay: 600 });
 
-	if (priceDebounced && typeof priceDebounced === 'object' && Object.keys(priceDebounced).length > 0 && priceDebounced.min !=   && priceDebounced.max !=  ) {
+	if (priceDebounced && typeof priceDebounced === 'object' && Object.keys(priceDebounced).length > 0 && priceDebounced.min != null && priceDebounced.max != null) {
 		query.min = priceDebounced.min;
 		query.max = priceDebounced.max;
 	}
@@ -55,7 +55,7 @@ const SearchDoctor = () => {
 	const meta = data?.meta;
 	const total = meta?.total ?? 0;
 
-	let content =  ;
+	let content = null;
 	if (isLoading) {
 		content = (
 			<div className="search-doctor-loading">
